@@ -380,6 +380,7 @@
     <string name="settings_appearance_mode">Mode</string>
     <!-- The accent colors, values of settings_appearance_accent. -->
     <string name="settings_appearance_orange">Orange</string>
+    <string name="settings_appearance_sawit">Bahaya Sawit</string>
     <string name="settings_appearance_pink">Pink</string>
     <string name="settings_appearance_purple">Purple</string>
     <string name="settings_appearance_blue">Blue</string>

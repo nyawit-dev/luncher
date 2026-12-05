@@ -18,6 +18,8 @@ enum class AccentColor(
     val tone90: Int,
 ) {
     ORANGE(0xFFFF7043.argb, 0xFF3A0B00.argb, 0xFF5E1700.argb, 0xFF852400.argb, 0xFFA04A00.argb, 0xFFFFB59D.argb, 0xFFFFDBD0.argb),
+    // Nyawit TV's Bahaya Sawit theme: ember amber (fire and haze) over deep forest greens.
+    SAWIT(0xFFFF8F00.argb, 0xFF0E160B.argb, 0xFF1B2A12.argb, 0xFF2A3F1B.argb, 0xFF3E5C26.argb, 0xFFFFC46B.argb, 0xFFFFE3B3.argb),
     PINK(0xFFE91E63.argb, 0xFF3F0019.argb, 0xFF65002D.argb, 0xFF8E0042.argb, 0xFFB80F58.argb, 0xFFFFB1C5.argb, 0xFFFFD9E1.argb),
     PURPLE(0xFF9575CD.argb, 0xFF24005A.argb, 0xFF3B1A87.argb, 0xFF53379E.argb, 0xFF6B51B8.argb, 0xFFCFBDFF.argb, 0xFFE9DDFF.argb),
     BLUE(0xFF4C8DF6.argb, 0xFF001A41.argb, 0xFF002E69.argb, 0xFF004494.argb, 0xFF005AC1.argb, 0xFFADC6FF.argb, 0xFFD8E2FF.argb),

@@ -24,13 +24,13 @@ Copyright (C) 2026 The Android Open Source Project
     android:height="180dp"
     android:viewportWidth="320"
     android:viewportHeight="180">
-    <path android:pathData="M0 0h320v180h-320Z" android:fillColor="#3D7BD9" />
+    <path android:pathData="M0 0h320v180h-320Z" android:fillColor="#14532D" />
     <path android:pathData="M53.00152 55.33303L44.38606 43.43549" android:strokeColor="#22252B" android:strokeWidth="2.87182" android:strokeLineCap="round" />
     <path android:pathData="M71.87348 55.33303L80.48894 43.43549" android:strokeColor="#22252B" android:strokeWidth="2.87182" android:strokeLineCap="round" />
     <path android:pathData="M40.69372 129.17983L36.59112 136.56451" android:strokeColor="#22252B" android:strokeWidth="2.87182" android:strokeLineCap="round" />
     <path android:pathData="M84.18128 129.17983L88.28388 136.56451" android:strokeColor="#22252B" android:strokeWidth="2.87182" android:strokeLineCap="round" />
     <path android:pathData="M27.15514 54.51251h70.56472a11.48728 11.48728 0 0 1 11.48728 11.48728v52.51328a11.48728 11.48728 0 0 1 -11.48728 11.48728h-70.56472a11.48728 11.48728 0 0 1 -11.48728 -11.48728v-52.51328a11.48728 11.48728 0 0 1 11.48728 -11.48728Z" android:fillColor="#22252B" />
-    <path android:pathData="M27.97566 59.43563h68.92368a7.38468 7.38468 0 0 1 7.38468 7.38468v50.87224a7.38468 7.38468 0 0 1 -7.38468 7.38468h-68.92368a7.38468 7.38468 0 0 1 -7.38468 -7.38468v-50.87224a7.38468 7.38468 0 0 1 7.38468 -7.38468Z" android:fillColor="#3D7BD9" />
+    <path android:pathData="M27.97566 59.43563h68.92368a7.38468 7.38468 0 0 1 7.38468 7.38468v50.87224a7.38468 7.38468 0 0 1 -7.38468 7.38468h-68.92368a7.38468 7.38468 0 0 1 -7.38468 -7.38468v-50.87224a7.38468 7.38468 0 0 1 7.38468 -7.38468Z" android:fillColor="#14532D" />
     <path android:pathData="M30.02696 63.12797h25.84638a5.33338 5.33338 0 0 1 5.33338 5.33338v17.23092a5.33338 5.33338 0 0 1 -5.33338 5.33338h-25.84638a5.33338 5.33338 0 0 1 -5.33338 -5.33338v-17.23092a5.33338 5.33338 0 0 1 5.33338 -5.33338Z" android:fillColor="#FFFFFF" />
     <path android:pathData="M30.43722 65.58953h25.02586a3.28208 3.28208 0 0 1 3.28208 3.28208v16.4104a3.28208 3.28208 0 0 1 -3.28208 3.28208h-25.02586a3.28208 3.28208 0 0 1 -3.28208 -3.28208v-16.4104a3.28208 3.28208 0 0 1 3.28208 -3.28208Z" android:strokeColor="#DCE3EE" android:strokeWidth="0.61539" />
     <path android:pathData="M42.95015 84.769185C47.196982 84.769185 50.642525 81.323642 50.642525 77.07681C50.642525 72.829978 47.196982 69.384435 42.95015 69.384435C38.703318 69.384435 35.257775 72.829978 35.257775 77.07681C35.257775 81.323642 38.703318 84.769185 42.95015 84.769185Z" android:strokeColor="#22252B" android:strokeWidth="1.602578" />

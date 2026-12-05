@@ -1,3 +1,11 @@
+# Nyawit TV
+
+Rebranded fork of [Luncher](https://github.com/CVasilakis/luncher) by CVasilakis (MIT — see `ATTRIBUTION.md` and `LICENSE`).
+
+Default theme: **Bahaya Sawit** — ember amber over deep forest greens, about the dangers of oil palm and its impacts. Label **Nyawit TV**, applicationId `com.nyawit.tv_launcher` (code namespace stays `com.luncher.launcher` so upstream sync keeps working). Builds run in GitHub Actions (`.github/workflows/build-apk.yml`); upstream's signed `Release` workflow is left untouched.
+
+---
+
 <p align="center">
   <img src="docs/images/readme-banner.png" alt="Luncher" width="100%">
 </p>

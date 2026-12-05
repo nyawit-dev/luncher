@@ -141,6 +141,7 @@ private fun focusShape(focus: TileFocusShape): Int = when (focus) {
 
 private fun accent(accent: AccentColor): Int = when (accent) {
     AccentColor.ORANGE -> R.string.settings_appearance_orange
+    AccentColor.SAWIT -> R.string.settings_appearance_sawit
     AccentColor.PINK -> R.string.settings_appearance_pink
     AccentColor.PURPLE -> R.string.settings_appearance_purple
     AccentColor.BLUE -> R.string.settings_appearance_blue
