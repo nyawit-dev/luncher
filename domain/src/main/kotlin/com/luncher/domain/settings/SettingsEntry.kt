@@ -13,6 +13,9 @@ sealed interface SettingsEntry {
     /** Opens the editor of the home screen's appearance. */
     data object Appearance : SettingsEntry
 
+    /** Nyawit TV: lists published versions to install an update from, no ADB needed. */
+    data object Update : SettingsEntry
+
     /** Opens the device's own settings app. */
     data object SystemSettings : SettingsEntry
 }
