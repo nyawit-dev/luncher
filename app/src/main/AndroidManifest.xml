@@ -9,6 +9,9 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
+    <!-- Nyawit TV auto-run after boot: the BootReceiver below listens for the boot broadcast. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- The activities are declared in the feature modules' manifests, which the build merges
          into this one; here, what makes the home screen's activity Luncher's entry point. -->
     <application
@@ -61,6 +64,19 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+
+        <!-- Nyawit TV auto-run after boot: opens the app chosen in the `autostart` preferences
+             (`package` key) when the device finishes booting. -->
+        <receiver
+            android:name="com.luncher.launcher.autostart.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
