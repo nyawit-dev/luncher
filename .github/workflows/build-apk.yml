@@ -51,6 +51,30 @@ jobs:
           fi
           echo "ANDROID_HOME=$ANDROID_HOME"
 
+      - name: Resolve release version
+        id: version
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then TAG="$INPUT_TAG";
+          elif [ "$REF_TYPE" = "tag" ]; then TAG="$REF_NAME";
+          else TAG="v$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -1 | cut -d'"' -f2)"; fi
+          echo "Resolved tag: $TAG"
+          if ! printf '%s' "$TAG" | grep -qE '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "::error::Tag '$TAG' is not a version like v1.1.0. Pass a version tag (e.g. v1.1.0) or bump versionName in app/build.gradle.kts."
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release $TAG already exists. Bump versionName/versionCode in app/build.gradle.kts (or pass a new tag), then rerun."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "release_name=Nyawit TV $TAG" >> "$GITHUB_OUTPUT"
+
       - name: Prepare signing keystore
         id: keystore
         shell: bash
@@ -97,7 +121,7 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)
           if [ -z "$APK" ]; then echo "::error::No APK produced"; exit 1; fi
-          REF=$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')
+          REF=$(printf '%s' "${{ steps.version.outputs.tag }}" | tr -c 'A-Za-z0-9._-' '-')
           NAME="nyawit-tv-${REF}.apk"
           cp "$APK" "$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
@@ -106,7 +130,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag || format('ci-{0}', github.run_number) }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.release_name }}
           target_commitish: ${{ github.sha }}
           files: ${{ steps.apk.outputs.name }}
           generate_release_notes: true

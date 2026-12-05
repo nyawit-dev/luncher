@@ -119,6 +119,8 @@
     <!-- Nyawit TV in-app updates: the settings entry and its version picker. -->
     <string name="settings_update">Check for updates</string>
     <string name="update_current">Installed: %1$s</string>
+    <string name="update_up_to_date">Up to date (%1$s)</string>
+    <string name="update_available">Update available: %1$s</string>
     <string name="update_loading">Loading versions…</string>
     <string name="update_choose">Choose a version to install</string>
     <string name="update_downloading">Downloading %1$s…</string>

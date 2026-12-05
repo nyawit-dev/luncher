@@ -49,7 +49,7 @@ class UpdateActivity : Activity() {
             textSize = 30f
         }
         val current = TextView(this).apply {
-            text = getString(R.string.update_current, installedVersion())
+            text = getString(R.string.update_current, "v" + installedVersion())
             textSize = 18f
         }
         status = TextView(this).apply {
@@ -90,12 +90,16 @@ class UpdateActivity : Activity() {
                 if (found == null) {
                     status.text = getString(R.string.update_failed)
                 } else {
-                    releases = found
+                    releases = found.sortedWith { a, b -> compareVersions(b.tag, a.tag) }
                     list.adapter = ReleaseAdapter()
-                    status.text = getString(
-                        if (found.isEmpty()) R.string.update_no_versions else R.string.update_choose,
-                    )
-                    if (found.isNotEmpty()) {
+                    val latest = releases.firstOrNull()
+                    status.text = when {
+                        latest == null -> getString(R.string.update_no_versions)
+                        compareVersions(installedVersion(), latest.tag) >= 0 ->
+                            getString(R.string.update_up_to_date, latest.tag)
+                        else -> getString(R.string.update_available, latest.tag)
+                    }
+                    if (releases.isNotEmpty()) {
                         list.requestFocus()
                         list.setSelection(0)
                     }
@@ -199,6 +203,35 @@ class UpdateActivity : Activity() {
         }
     }
 
+    private fun isInstalled(tag: String): Boolean =
+        compareVersions(installedVersion(), tag) == 0
+
+    /** Newest first: numeric dotted versions above legacy ci-N tags, then by their numbers. */
+    private fun compareVersions(a: String, b: String): Int {
+        val ka = versionKey(a)
+        val kb = versionKey(b)
+        if (ka != null && kb != null) {
+            val n = maxOf(ka.size, kb.size)
+            for (i in 0 until n) {
+                val d = ka.getOrElse(i) { 0 } - kb.getOrElse(i) { 0 }
+                if (d != 0) return d
+            }
+            return 0
+        }
+        if (ka != null) return 1
+        if (kb != null) return -1
+        return legacyNumber(a) - legacyNumber(b)
+    }
+
+    private fun versionKey(version: String): List<Int>? {
+        val parts = version.removePrefix("v").split(".")
+        if (parts.isEmpty() || parts.any { it.toIntOrNull() == null }) return null
+        return parts.map { it.toInt() }
+    }
+
+    private fun legacyNumber(version: String): Int =
+        Regex("""(\d+)$""").find(version)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+
     private inner class ReleaseAdapter : BaseAdapter() {
         override fun getCount(): Int = releases.size
 
@@ -210,7 +243,10 @@ class UpdateActivity : Activity() {
             val view = layoutInflater.inflate(android.R.layout.simple_list_item_2, parent, false)
             val release = releases[position]
             view.findViewById<TextView>(android.R.id.text1).apply {
-                text = if (position == 0) "${release.tag} • latest" else release.tag
+                val marks = mutableListOf<String>()
+                if (position == 0) marks += "latest"
+                if (isInstalled(release.tag)) marks += "installed"
+                text = if (marks.isEmpty()) release.tag else "${release.tag} • ${marks.joinToString(" • ")}"
                 textSize = 22f
             }
             view.findViewById<TextView>(android.R.id.text2).apply {
