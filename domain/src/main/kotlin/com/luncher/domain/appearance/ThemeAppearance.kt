@@ -7,7 +7,7 @@ package com.luncher.domain.appearance
  * [colorRoles].
  */
 data class ThemeAppearance(
-    val accent: AccentColor = AccentColor.ORANGE,
+    val accent: AccentColor = AccentColor.SAWIT,
     val mode: ThemeMode = ThemeMode.DARK,
 )
 

@@ -66,9 +66,9 @@ class ColorRolesTest {
     }
 
     @Test
-    fun `the default theme is today's, the orange accent and dark`() {
+    fun `the default theme is the Sawit accent and dark`() {
         val roles = colorRoles(ThemeAppearance())
-        assertEquals(0xFFFF7043.toInt(), roles.homeAccent)
+        assertEquals(0xFFFF8F00.toInt(), roles.homeAccent)
         assertEquals(0xFF1C232B.toInt(), roles.surface)
         assertEquals(0xFF101418.toInt(), roles.screen)
     }
