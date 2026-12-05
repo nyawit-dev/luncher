@@ -123,6 +123,7 @@ class HomeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.home_activity)
+        AutoStartAfterBoot.launchAfterBoot(this)   // Nyawit TV: open the auto-run app once after boot, if one is chosen
         animations = window.attributes.windowAnimations   // the theme's, once the window has its content
         topBar = findViewById(R.id.home_top_bar)
         tiles = findViewById(R.id.home_apps)
