@@ -12,6 +12,10 @@
     <!-- Nyawit TV auto-run after boot: the BootReceiver below listens for the boot broadcast. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Nyawit TV in-app updates: fetch releases and hand the APK to the system installer. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <!-- The activities are declared in the feature modules' manifests, which the build merges
          into this one; here, what makes the home screen's activity Luncher's entry point. -->
     <application

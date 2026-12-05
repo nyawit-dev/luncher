@@ -59,6 +59,22 @@
             android:theme="@style/Theme.Luncher.Settings.FullScreen"
             android:windowSoftInputMode="adjustNothing" />
 
+        <!-- Nyawit TV in-app updates: the published versions to choose from, installed without ADB. -->
+        <activity
+            android:name=".UpdateActivity"
+            android:label="@string/settings_update"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Luncher.Settings.FullScreen" />
+
+        <!-- Where an update's install session reports back; hands the system confirmation to the installer. -->
+        <activity
+            android:name=".InstallLaunchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- The window over the home screen after another app shared pictures, floating like the
              settings panel. singleTop: a share that arrives while it shows comes to it
              (onNewIntent), its pictures joining those being added, rather than to a new window,
