@@ -1,0 +1,63 @@
+name: Sync upstream
+
+# Keeps this fork connected to CVasilakis/luncher: every 30 minutes (and on
+# demand) upstream main is merged in with `-X ours`, so Nyawit TV branding wins
+# conflicting hunks while non-conflicting upstream changes still land. A push
+# happens only when HEAD actually changed; if the branding guard fails after
+# the merge, nothing is pushed and the run goes red for a human to look at.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        id: before
+
+      - name: Fetch upstream main
+        run: git fetch --no-tags https://github.com/CVasilakis/luncher.git main
+
+      - name: Merge upstream (branding wins conflicts)
+        run: git merge -X ours --no-edit FETCH_HEAD
+
+      - name: Guard Nyawit TV branding survived
+        run: |
+          set -e
+          test -f .github/workflows/build-apk.yml
+          grep -q 'com.nyawit.tv_launcher' app/build.gradle.kts
+          grep -q 'Nyawit TV' app/src/main/res/values/strings.xml
+          grep -q 'SAWIT' domain/src/main/kotlin/com/luncher/domain/appearance/AccentColor.kt
+          grep -q 'AccentColor.SAWIT' domain/src/main/kotlin/com/luncher/domain/appearance/ThemeAppearance.kt
+
+      - name: Push when changed
+        env:
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+        run: |
+          AFTER_SHA="$(git rev-parse HEAD)"
+          if [ "$AFTER_SHA" != "$BEFORE_SHA" ]; then
+            git push origin HEAD:main
+            echo "Synced upstream: $BEFORE_SHA -> $AFTER_SHA"
+          else
+            echo "Already up to date with upstream; nothing to push."
+          fi
