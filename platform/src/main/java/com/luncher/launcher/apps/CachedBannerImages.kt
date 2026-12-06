@@ -165,7 +165,7 @@ class CachedBannerImages(
         const val MAGIC = 0x4C424E52
 
         /** The file format's version: another one is a mismatch, drawn and written again. 3: no pictures. */
-        const val FORMAT = 5
+        const val FORMAT = 6
 
         // What a file's image is (Drawing.kind).
         const val KIND_BANNER = 1

@@ -40,21 +40,29 @@ internal object AutoStartLaunch {
     /** Opens [target]'s leanback entry point (its normal one if it has none); false if it has neither. */
     fun launch(context: Context, target: String): Boolean {
         val pm = context.packageManager
-        val leanback = Intent(Intent.ACTION_MAIN)
+        val query = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-        val component = pm.queryIntentActivities(leanback, 0)
+        val component = pm.queryIntentActivities(query, 0)
             .firstOrNull { it.activityInfo.packageName == target }
             ?.let { ComponentName(target, it.activityInfo.name) }
-        val intent = component?.let { Intent().setComponent(it) }
-            ?.takeIf { pm.resolveActivity(it, 0) != null }
-            ?: pm.getLaunchIntentForPackage(target)
-            ?: return false
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return try {
-            context.startActivity(intent)
-            true
-        } catch (e: Exception) {
-            false
+        val leanback = Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+            .addCategory(Intent.CATEGORY_DEFAULT)
+            .setPackage(target)
+        val candidates = listOfNotNull(
+            component?.let { Intent().setComponent(it) },
+            leanback,
+            pm.getLaunchIntentForPackage(target),
+        )
+        for (intent in candidates) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                context.startActivity(intent)
+                return true
+            } catch (e: Exception) {
+                // Try the next way of opening this app.
+            }
         }
+        return false
     }
 }

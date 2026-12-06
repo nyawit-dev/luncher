@@ -119,7 +119,7 @@ class BannerImages(context: Context, private val iconsOnly: Boolean = false) : A
             val pixels = IntArray(iconSize * iconSize)
             iconBitmap.getPixels(pixels, 0, iconSize, 0, 0, iconSize, iconSize)
             val visible = loadedIcon != null && loadedIcon !is ColorDrawable &&
-                pixels.any { it != pixels[0] }
+                pixels.count { it != pixels[0] } > pixels.size / 50
             if (!visible) {
                 iconBitmap.recycle()
                 labelPaint.textSize = height * LABEL_SIZE
