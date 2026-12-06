@@ -78,6 +78,7 @@ class PreferencesAppearanceSettings(context: Context) : AppearanceSettings {
         AppearanceOption.CornerRadius -> "tile_corner_radius"
         AppearanceOption.FocusFrame -> "tile_focus_frame"
         AppearanceOption.AppName -> "tile_app_name"
+        AppearanceOption.Layout -> "tile_layout"
         AppearanceOption.ClockSide -> "clock_side"
         AppearanceOption.TimeSide -> "time_side"
         AppearanceOption.ShowTime -> "show_time"
