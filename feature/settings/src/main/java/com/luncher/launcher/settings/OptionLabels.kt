@@ -3,6 +3,7 @@ package com.luncher.launcher.settings
 import android.content.Context
 import com.luncher.domain.appearance.AccentColor
 import com.luncher.domain.appearance.AppName
+import com.luncher.domain.appearance.HomeLayout
 import com.luncher.domain.appearance.Appearance
 import com.luncher.domain.appearance.AppearanceOption
 import com.luncher.domain.appearance.AppearanceTopic
@@ -68,6 +69,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         AppearanceOption.CornerRadius -> R.string.settings_appearance_corner_radius
         AppearanceOption.FocusFrame -> R.string.settings_appearance_focus_frame
         AppearanceOption.AppName -> R.string.settings_appearance_app_name
+        AppearanceOption.Layout -> R.string.settings_appearance_layout
         AppearanceOption.ShowTime -> R.string.settings_appearance_time
         AppearanceOption.ShowDate -> R.string.settings_appearance_date
         AppearanceOption.ClockSide -> R.string.settings_appearance_clock_side
@@ -90,6 +92,7 @@ internal object AppearanceLabels : OptionLabels<Appearance, AppearanceOption<*>>
         }
         AppearanceOption.FocusFrame -> context.getString(onOff(AppearanceOption.FocusFrame.get(model)))
         AppearanceOption.AppName -> context.getString(appName(AppearanceOption.AppName.get(model)))
+        AppearanceOption.Layout -> context.getString(homeLayout(AppearanceOption.Layout.get(model)))
         AppearanceOption.ShowTime -> context.getString(shown(AppearanceOption.ShowTime.get(model)))
         AppearanceOption.ShowDate -> context.getString(shown(AppearanceOption.ShowDate.get(model)))
         AppearanceOption.ClockSide -> context.getString(side(AppearanceOption.ClockSide.get(model)))
@@ -154,6 +157,11 @@ private fun accent(accent: AccentColor): Int = when (accent) {
 private fun mode(mode: ThemeMode): Int = when (mode) {
     ThemeMode.DARK -> R.string.settings_appearance_dark
     ThemeMode.LIGHT -> R.string.settings_appearance_light_mode
+}
+
+private fun homeLayout(layout: HomeLayout): Int = when (layout) {
+    HomeLayout.GRID -> R.string.settings_appearance_layout_grid
+    HomeLayout.CAROUSEL -> R.string.settings_appearance_layout_carousel
 }
 
 private fun appName(name: AppName): Int = when (name) {

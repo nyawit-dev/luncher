@@ -50,6 +50,9 @@
          (settings_appearance_off), When focused: below the tile the remote's focus is on only,
          and Always: below every tile, at all times. -->
     <string name="settings_appearance_app_name">App name</string>
+    <string name="settings_appearance_layout">Layout</string>
+    <string name="settings_appearance_layout_grid">Grid</string>
+    <string name="settings_appearance_layout_carousel">Carousel</string>
     <string name="settings_appearance_when_focused">When focused</string>
     <string name="settings_appearance_always">Always</string>
     <!-- An option: whether the top bar shows the time of day. -->

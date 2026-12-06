@@ -25,6 +25,7 @@ class AppearanceOptionsTest {
                 AppearanceOption.CornerRadius,
                 AppearanceOption.FocusFrame,
                 AppearanceOption.AppName,
+                AppearanceOption.Layout,
             ),
             catalog.groups[0].options,
         )

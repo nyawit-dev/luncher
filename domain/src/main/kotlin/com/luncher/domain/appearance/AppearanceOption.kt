@@ -82,6 +82,14 @@ sealed interface AppearanceOption<T> : Option<Appearance, AppearanceContext, T> 
             model.copy(tileGeometry = model.tileGeometry.copy(appName = value))
     }
 
+    /** Grid rows, or one sliding console row: how the tiles are arranged. */
+    data object Layout : AppearanceOption<HomeLayout> {
+        override val values: List<HomeLayout> = HomeLayout.entries
+        override fun get(model: Appearance) = model.tileGeometry.layout
+        override fun set(model: Appearance, value: HomeLayout) =
+            model.copy(tileGeometry = model.tileGeometry.copy(layout = value))
+    }
+
     /** Whether the top bar shows the time. */
     data object ShowTime : AppearanceOption<Boolean> {
         override val values: List<Boolean> = listOf(true, false)

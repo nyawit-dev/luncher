@@ -36,6 +36,7 @@ fun appearanceOptions(): AppearanceOptions =
                     AppearanceOption.CornerRadius,
                     AppearanceOption.FocusFrame,
                     AppearanceOption.AppName,
+                    AppearanceOption.Layout,
                 ),
             ),
             AppearanceGroup(
