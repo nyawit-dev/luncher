@@ -36,6 +36,11 @@ import org.json.JSONException
 import org.json.JSONObject
 import com.luncher.launcher.ui.R as UiR
 
+/** Nyawit TV's bundled default wallpaper: asset name, its content hash id, library name. */
+const val SEED_WALLPAPER_ASSET = "sawit-wallpaper.jpg"
+const val SEED_WALLPAPER_ID = "57a780870d2d7d488f34fb946b4965e3"
+const val SEED_WALLPAPER_NAME = "Bahaya Sawit"
+
 /**
  * [Pictures] and [PictureImport] on files: each picture's original file, unchanged, in [folder],
  * named after a hash of its content (the same picture added twice is stored once), and an index
@@ -134,9 +139,9 @@ class FilesPictures(
         if (existing.isNotEmpty()) return
         try {
             folder.mkdirs()
-            val target = File(folder, SEED_ID)
+            val target = File(folder, SEED_WALLPAPER_ID)
             if (!target.exists()) {
-                appContext.assets.open(SEED_ASSET).use { input ->
+                appContext.assets.open(SEED_WALLPAPER_ASSET).use { input ->
                     target.outputStream().use { output -> input.copyTo(output) }
                 }
             }
@@ -145,8 +150,8 @@ class FilesPictures(
                 return
             }
             val picture = Picture(
-                PictureId(SEED_ID),
-                SEED_NAME,
+                PictureId(SEED_WALLPAPER_ID),
+                SEED_WALLPAPER_NAME,
                 shape.width,
                 shape.height,
                 target.length(),
@@ -572,10 +577,5 @@ class FilesPictures(
         /** Hex digits of the content's SHA-256 a picture's id keeps: 128 bits. */
         const val ID_LENGTH = 32
         const val BUFFER = 64 * 1024
-
-        /** Nyawit TV's bundled default wallpaper: asset name, its content hash id, library name. */
-        const val SEED_ASSET = "sawit-wallpaper.jpg"
-        const val SEED_ID = "57a780870d2d7d488f34fb946b4965e3"
-        const val SEED_NAME = "Bahaya Sawit"
     }
 }

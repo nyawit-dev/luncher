@@ -4,7 +4,7 @@ import android.app.Application
 import com.luncher.domain.appearance.Background
 import com.luncher.domain.pictures.PictureId
 import com.luncher.launcher.home.HomeGraph
-import com.luncher.launcher.pictures.FilesPictures
+import com.luncher.launcher.pictures.SEED_WALLPAPER_ID
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.ui.Foreground
 
@@ -32,7 +32,7 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
         if (current.background.picture == null) {
             settings.write(
                 current.copy(
-                    background = Background(picture = PictureId(FilesPictures.SEED_ID), dim = 40),
+                    background = Background(picture = PictureId(SEED_WALLPAPER_ID), dim = 40),
                 ),
             )
         }
