@@ -61,28 +61,28 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v2.0.0), once: clock cluster on the right, console cards at a
-     * 3 by 2 shape in a centered row band (96dp at 16dp gaps), a name under the focused
-     * tile only, wallpaper dimmed deeper. A marker in the appearance preferences keeps a
-     * later user choice from being overwritten again.
+     * Nyawit TV UI refresh (v2.1.0), once: clock cluster on the right, console icons at a
+     * 3 by 2 shape in one top row band (72dp at 14dp gaps, rows start at the top), a strong
+     * radius, a name under the focused tile only, wallpaper dimmed deeper. A marker in the
+     * appearance preferences keeps a later user choice from being overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v20") return
+        if (preferences.getString("ui_refresh", null) == "v21") return
         settings.write(
             current.copy(
-                tileStyle = TileStyle(corners = Corners.Radius(24)),
+                tileStyle = TileStyle(corners = Corners.Radius(20)),
                 tileGeometry = current.tileGeometry.copy(
-                    tileWidthDp = 96,
-                    gapDp = 16,
-                    verticalAlignment = VerticalAlignment.CENTER,
+                    tileWidthDp = 72,
+                    gapDp = 14,
+                    verticalAlignment = VerticalAlignment.TOP,
                     appName = AppName.WHEN_FOCUSED,
                 ),
                 topBar = current.topBar.copy(clockSide = Side.RIGHT),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v20").apply()
+        preferences.edit().putString("ui_refresh", "v21").apply()
     }
 
     /**

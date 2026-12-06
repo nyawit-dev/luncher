@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
@@ -142,6 +143,8 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_tab_games).setOnClickListener { selectCategory(true) }
         findViewById<TextView>(R.id.home_tab_media).setOnClickListener { selectCategory(false) }
         updateCategoryTabs()
+        findViewById<ImageView>(R.id.home_search).setOnClickListener { openSearch() }
+        findViewById<TextView>(R.id.home_account).setOnClickListener { openAccount() }
         wallpaper = HomeWallpaper(this, graph.wallpaper, ::showOnPicture) { tiles.frost = it }
         working = HomeWorking(this, graph.wallpaper, tileImages)
         move = MoveMode(
@@ -319,6 +322,24 @@ class HomeActivity : Activity() {
                 if (token == artworkToken) wallpaper.showFocusedArt(art)
             }
         }.start()
+    }
+
+    /** Top bar search: the device's own search settings when it has one. */
+    private fun openSearch() {
+        try {
+            startActivity(Intent(Settings.ACTION_SEARCH_SETTINGS))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, SettingsR.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Top bar account: the device settings, where the account providers live. */
+    private fun openAccount() {
+        try {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, SettingsR.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun showOnPicture(onPicture: Boolean) {
