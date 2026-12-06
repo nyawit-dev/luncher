@@ -22,3 +22,9 @@ by CVasilakis, used under the MIT License (see `LICENSE`, kept unchanged).
 `app/src/main/assets/sawit-wallpaper.jpg` is a 1920x1080 center crop of "Cloudy sunset
 over the palm trees (Unsplash)" by Luca Bravo, released into the public domain under
 CC0 1.0: https://commons.wikimedia.org/wiki/File:Cloudy_sunset_over_the_palm_trees_(Unsplash).jpg
+
+## Bundled font
+
+`ui/src/main/res/font/inter_variable.ttf` is Inter by the Inter Project Authors,
+licensed under the SIL Open Font License 1.1 (see `OFL-Inter.txt` at the repo root):
+https://github.com/rsms/inter

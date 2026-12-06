@@ -1,6 +1,7 @@
 package com.luncher.launcher.ui
 
 import android.content.Context
+import android.os.Build
 import android.graphics.Paint
 import android.text.TextPaint
 import kotlin.math.ceil
@@ -17,6 +18,9 @@ class TileName(context: Context) {
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = context.color(R.color.text_primary)
         textSize = context.resources.getDimension(R.dimen.tile_name_text)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            typeface = context.resources.getFont(R.font.inter)
+        }
     }
 
     /** Between a tile's bottom edge and the name's top, before the tile's zoom, in pixels. */
