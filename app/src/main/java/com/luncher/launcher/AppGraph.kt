@@ -97,7 +97,7 @@ open class AppGraph(context: Context) : HomeGraph, SettingsGraph {
     override val appearanceSettings: AppearanceSettings by lazy { PreferencesAppearanceSettings(appContext) }
 
     /** The picture library: both ports on the same files and index. */
-    private val library by lazy { FilesPictures(appContext, jobs, outsideCalls) }
+    private val library by lazy { FilesPictures(appContext, jobs, outsideCalls).also { it.seedBundledWallpaper() } }
 
     override val pictures: Pictures by lazy { library }
 
