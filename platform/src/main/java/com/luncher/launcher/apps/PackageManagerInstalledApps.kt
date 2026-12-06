@@ -51,11 +51,18 @@ class PackageManagerInstalledApps(context: Context) : InstalledApps {
         main.postDelayed(tellListeners, SETTLE_MILLIS)
     }
 
-    override fun tvApps(): List<InstalledApp> =
-        packageManager.queryIntentActivities(TV_LAUNCHER_INTENT, 0).map {
+    override fun tvApps(): List<InstalledApp> {
+        val tv = query(TV_LAUNCHER_INTENT, leanback = true)
+        val all = query(LAUNCHER_INTENT, leanback = false)
+        val tvKeys = tv.mapTo(HashSet()) { it.launchable.packageName + "/" + it.launchable.activityName }
+        return tv + all.filter { it.launchable.packageName + "/" + it.launchable.activityName !in tvKeys }
+    }
+
+    private fun query(intent: Intent, leanback: Boolean): List<InstalledApp> =
+        packageManager.queryIntentActivities(intent, 0).map {
             val activity = it.activityInfo
             InstalledApp(
-                LaunchableApp(activity.packageName, activity.name),
+                LaunchableApp(activity.packageName, activity.name, leanback),
                 label = it.loadLabel(packageManager).toString(),
                 // Only whether one is declared: loading the image is left to the screen that shows it.
                 hasBanner = activity.banner != 0 || activity.applicationInfo.banner != 0,
@@ -81,6 +88,9 @@ class PackageManagerInstalledApps(context: Context) : InstalledApps {
 
         val TV_LAUNCHER_INTENT: Intent =
             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+
+        val LAUNCHER_INTENT: Intent =
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     }
 }
 

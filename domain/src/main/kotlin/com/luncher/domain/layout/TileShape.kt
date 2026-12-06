@@ -4,13 +4,13 @@ import com.luncher.domain.appearance.Corners
 import com.luncher.domain.appearance.TileGeometry
 
 /**
- * A tile's shape, an Android TV banner's (320 x 180 dp): [WIDTH] by [HEIGHT]. Every tile has it,
+ * A tile's shape, a console icon card's (3 by 2): [WIDTH] by [HEIGHT]. Every tile has it,
  * whatever its size ([TileGrid]), and so does whatever shows a tile elsewhere (the preview of a
  * tile's picture), which takes it from here.
  */
 object TileShape {
-    const val WIDTH = 16
-    const val HEIGHT = 9
+    const val WIDTH = 3
+    const val HEIGHT = 2
 
     /**
      * The corners' radius, in px, of a tile drawn [height] px high in place of a home screen tile of

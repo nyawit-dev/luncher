@@ -59,4 +59,7 @@
     <!-- The same, while a tile's picture saved in the tile banner picker is prepared, which the
          user left before it was done: as that picker says it (settings_tile_banner_saving). -->
     <string name="home_tile_images_saving">Processing tile banner…</string>
+    <!-- Nyawit TV home categories. -->
+    <string name="home_tab_games">Games</string>
+    <string name="home_tab_media">Media</string>
 </resources>
