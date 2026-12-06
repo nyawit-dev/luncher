@@ -2,11 +2,11 @@
 <resources>
     <!-- Android TV's overscan margin, plus room for the focused tile's zoom; at the sides, :ui's
          screen_padding_horizontal, which what shows a home tile elsewhere sizes it from too. -->
-    <dimen name="home_padding_vertical">32dp</dimen>
+    <dimen name="home_padding_vertical">40dp</dimen>
     <!-- Between the top bar and the tiles; room for a focused tile's zoom in the first row. -->
-    <dimen name="home_tiles_padding_top">24dp</dimen>
-    <dimen name="home_time_text">32sp</dimen>
-    <dimen name="home_date_text">18sp</dimen>
+    <dimen name="home_tiles_padding_top">32dp</dimen>
+    <dimen name="home_time_text">40sp</dimen>
+    <dimen name="home_date_text">20sp</dimen>
     <!-- The message in place of the tiles: no TV apps installed, or all of them hidden. -->
     <dimen name="home_empty_text">20sp</dimen>
     <!-- Between the time and the date. -->
