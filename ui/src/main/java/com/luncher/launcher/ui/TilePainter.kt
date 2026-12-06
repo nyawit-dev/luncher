@@ -97,6 +97,9 @@ class TilePainter(context: Context) {
     private var scrimWidth = 0f
     private var scrimHeight = 0f
 
+    /** The unfocused tiles' dim, so the focused one owns the row like a console dashboard. */
+    private val dimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK }
+
     /**
      * The backdrop of the screen's Frosted tiles: its wallpaper's frosted copy; none without a
      * wallpaper, when they're drawn as Light glass. The screen sets it as its wallpaper comes and
@@ -225,6 +228,12 @@ class TilePainter(context: Context) {
             else canvas.drawRoundRect(bounds, radius, radius, scrimPaint)
             scrimPaint.shader = null
             scrimPaint.alpha = OPAQUE
+        }
+        if (focus < 1f) {
+            dimPaint.alpha = ((1f - focus) * 100).toInt()
+            if (radius == 0f) canvas.drawRect(bounds, dimPaint)
+            else canvas.drawRoundRect(bounds, radius, radius, dimPaint)
+            dimPaint.alpha = OPAQUE
         }
         val frame = when {
             held -> heldFrame

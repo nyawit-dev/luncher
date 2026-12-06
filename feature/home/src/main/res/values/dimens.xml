@@ -12,8 +12,8 @@
     <!-- Between the time and the date. -->
     <dimen name="home_clock_gap">16dp</dimen>
     <!-- The settings entry at the end of the top bar: its size, and the gear's inset within it. -->
-    <dimen name="home_settings_size">40dp</dimen>
-    <dimen name="home_settings_padding">8dp</dimen>
+    <dimen name="home_settings_size">48dp</dimen>
+    <dimen name="home_settings_padding">12dp</dimen>
     <!-- Moving an app: the key hint at the end of the top bar. -->
     <dimen name="home_move_hint_text">18sp</dimen>
     <!-- A tile's menu: its least width, its padding around the entries, an entry's height, its
