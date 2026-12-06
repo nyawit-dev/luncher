@@ -136,6 +136,7 @@
     <string name="account_sign_out_hint">To sign out, remove this account in system settings.</string>
     <string name="account_allow">Allow account access</string>
     <string name="account_permission_off">Account access is off. Allow it to see the signed-in Google account.</string>
+    <string name="account_no_access">Account access is off. Open system settings to manage the signed-in account.</string>
     <!-- Nyawit TV in-app updates: the settings entry and its version picker. -->
     <string name="settings_update">Check for updates</string>
     <string name="update_current">Installed: %1$s</string>
