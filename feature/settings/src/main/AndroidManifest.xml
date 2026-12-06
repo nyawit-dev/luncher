@@ -91,6 +91,14 @@
             android:launchMode="singleTop"
             android:theme="@style/Theme.Luncher.Settings.FullScreen" />
 
+        <!-- Nyawit TV top-bar account: the signed-in Google account, login and manage flows. -->
+        <activity
+            android:name=".AccountActivity"
+            android:label="@string/account_title"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Luncher.Settings.FullScreen" />
+
         <!-- The window over the home screen after another app shared pictures, floating like the
              settings panel. singleTop: a share that arrives while it shows comes to it
              (onNewIntent), its pictures joining those being added, rather than to a new window,

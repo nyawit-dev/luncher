@@ -31,6 +31,7 @@ import com.luncher.domain.apps.appName
 import com.luncher.domain.apps.homeApps
 import com.luncher.launcher.settings.R as SettingsR
 import com.luncher.launcher.settings.SettingsActivity
+import com.luncher.launcher.settings.AccountActivity
 import com.luncher.launcher.settings.SearchActivity
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.settings.TileBannerActivity
@@ -357,13 +358,9 @@ class HomeActivity : Activity() {
         startActivity(Intent(this, SearchActivity::class.java))
     }
 
-    /** Top bar account: the device settings, where the account providers live. */
+    /** Top bar account: the signed-in Google account, with its login and manage flows. */
     private fun openAccount() {
-        try {
-            startActivity(Intent(Settings.ACTION_SETTINGS))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, SettingsR.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
-        }
+        startActivity(Intent(this, AccountActivity::class.java))
     }
 
     /** Bottom clock: time over date in the bottom-right corner, following the device format. */
