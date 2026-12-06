@@ -8,6 +8,7 @@ import android.widget.Scroller
 import com.luncher.domain.appearance.TileGeometry
 import com.luncher.domain.appearance.TileStyle
 import com.luncher.domain.layout.Direction
+import com.luncher.domain.apps.HomeApp
 import com.luncher.domain.layout.TileFocus
 import com.luncher.domain.layout.TileLayout
 import com.luncher.domain.layout.TileLayouts
