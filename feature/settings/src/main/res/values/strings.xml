@@ -116,6 +116,13 @@
     <string name="settings_appearance_reset_confirm">Reset</string>
     <!-- The entry that opens the device's own settings. -->
     <string name="settings_system">System settings</string>
+    <!-- Nyawit TV auto-start after boot: the settings entry and its app picker. -->
+    <string name="settings_auto_start">Auto-start app</string>
+    <string name="autostart_current">Current: %1$s</string>
+    <string name="autostart_none">None</string>
+    <string name="autostart_never">Never (off)</string>
+    <string name="autostart_set">Auto-start: %1$s</string>
+    <string name="autostart_loading">Loading apps…</string>
     <!-- Nyawit TV in-app updates: the settings entry and its version picker. -->
     <string name="settings_update">Check for updates</string>
     <string name="update_current">Installed: %1$s</string>

@@ -16,6 +16,9 @@ sealed interface SettingsEntry {
     /** Nyawit TV: lists published versions to install an update from, no ADB needed. */
     data object Update : SettingsEntry
 
+    /** Nyawit TV: chooses the app opened automatically after boot. */
+    data object AutoStart : SettingsEntry
+
     /** Opens the device's own settings app. */
     data object SystemSettings : SettingsEntry
 }
