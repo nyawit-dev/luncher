@@ -62,4 +62,6 @@
     <!-- Nyawit TV home categories. -->
     <string name="home_tab_games">Games</string>
     <string name="home_tab_media">Media</string>
+    <string name="home_search">Search</string>
+    <string name="home_account">Account</string>
 </resources>
