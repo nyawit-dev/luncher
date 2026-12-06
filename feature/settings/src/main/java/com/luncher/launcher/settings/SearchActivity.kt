@@ -69,22 +69,22 @@ class SearchActivity : Activity() {
     private fun open(entry: Entry) {
         val pm = packageManager
         val explicit = Intent().setComponent(ComponentName(entry.packageName, entry.activityName))
-        val intent = if (pm.resolveActivity(explicit, 0) != null) {
-            explicit
-        } else {
-            pm.getLaunchIntentForPackage(entry.packageName)
+        val leanback = Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+            .addCategory(Intent.CATEGORY_DEFAULT)
+            .setPackage(entry.packageName)
+        val attempted = listOfNotNull(explicit, leanback, pm.getLaunchIntentForPackage(entry.packageName))
+        for (intent in attempted) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(intent)
+                finish()
+                return
+            } catch (e: Exception) {
+                // Try the next way of opening this app.
+            }
         }
-        if (intent == null) {
-            Toast.makeText(this, R.string.search_unavailable, Toast.LENGTH_SHORT).show()
-            return
-        }
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try {
-            startActivity(intent)
-            finish()
-        } catch (e: Exception) {
-            Toast.makeText(this, R.string.search_unavailable, Toast.LENGTH_SHORT).show()
-        }
+        Toast.makeText(this, R.string.search_unavailable, Toast.LENGTH_SHORT).show()
     }
 
     private inner class EntryAdapter : BaseAdapter() {
