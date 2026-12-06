@@ -9,6 +9,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.text.TextPaint
 import android.text.TextUtils
@@ -110,14 +111,14 @@ class BannerImages(context: Context, private val iconsOnly: Boolean = false) : A
         val loadedIcon = load { packageManager.getActivityIcon(component) }
         val icon = loadedIcon ?: packageManager.defaultActivityIcon
         if (iconsOnly) {
-            if (loadedIcon == null) {
+            if (loadedIcon == null || loadedIcon is ColorDrawable) {
                 labelPaint.textSize = height * LABEL_SIZE
                 val padding = height / 10f
                 val text = TextUtils.ellipsize(name, labelPaint, width - 2 * padding, TextUtils.TruncateAt.END)
                 canvas.drawText(text, 0, text.length, width / 2f, height / 2f + labelPaint.textSize / 2f, labelPaint)
                 return
             }
-            val iconSize = height * 5 / 4
+            val iconSize = height * 3 / 2
             val iconBitmap = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888)
             val iconCanvas = Canvas(iconBitmap)
             icon.bounds = Rect(0, 0, iconSize, iconSize)
