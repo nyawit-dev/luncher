@@ -62,21 +62,22 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v2.2.1), once: clock cluster on the right, console cards at a
-     * 3 by 2 shape in one sliding top row (120dp at 18dp gaps), persisted as the Layout
-     * appearance option so it survives restarts. A marker in the appearance preferences
-     * keeps a later user choice from being overwritten again.
+     * Nyawit TV UI refresh (0.0.1 row pass), once: clock cluster on the right (clock itself
+     * hidden up top, shown at the bottom right), console icons at a 3 by 2 shape in one
+     * sliding row hugging the bottom (176dp at 20dp gaps), a strong radius, a name under
+     * the focused tile only, wallpaper dimmed deeper. A marker in the appearance
+     * preferences keeps a later user choice from being overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v24") return
+        if (preferences.getString("ui_refresh", null) == "v25") return
         settings.write(
             current.copy(
                 tileStyle = TileStyle(corners = Corners.Radius(26)),
                 tileGeometry = current.tileGeometry.copy(
-                    tileWidthDp = 120,
-                    gapDp = 18,
-                    verticalAlignment = VerticalAlignment.TOP,
+                    tileWidthDp = 176,
+                    gapDp = 20,
+                    verticalAlignment = VerticalAlignment.BOTTOM,
                     appName = AppName.WHEN_FOCUSED,
                     layout = HomeLayout.CAROUSEL,
                 ),
@@ -84,7 +85,7 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v24").apply()
+        preferences.edit().putString("ui_refresh", "v25").apply()
     }
 
     /**

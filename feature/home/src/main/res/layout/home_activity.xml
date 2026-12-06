@@ -108,7 +108,7 @@
             android:paddingLeft="@dimen/screen_padding_horizontal"
             android:paddingTop="@dimen/home_tiles_padding_top"
             android:paddingRight="@dimen/screen_padding_horizontal"
-            android:paddingBottom="@dimen/home_padding_vertical" />
+            android:paddingBottom="@dimen/home_tiles_padding_bottom" />
     </LinearLayout>
 
     <!-- Nyawit TV categories: Games shows the TV apps, Media the rest. Right of the settings gear. -->

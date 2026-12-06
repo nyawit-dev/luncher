@@ -364,7 +364,7 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_clock_time_bottom).text =
             android.text.format.DateFormat.getTimeFormat(this).format(now)
         findViewById<TextView>(R.id.home_clock_date_bottom).text =
-            android.text.format.DateFormat.getDateFormat(this).format(now)
+            android.text.format.DateFormat.getLongDateFormat(this).format(now)
     }
 
     private fun showOnPicture(onPicture: Boolean) {

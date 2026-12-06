@@ -109,8 +109,8 @@ class BannerImages(context: Context, private val iconsOnly: Boolean = false) : A
         canvas.drawColor(cardColor)
         val icon = load { packageManager.getActivityIcon(component) } ?: packageManager.defaultActivityIcon
         if (iconsOnly) {
-            val iconSize = minOf(width, height) * 3 / 4
-            draw(icon, canvas, (width - iconSize) / 2, (height - iconSize) / 2, (width + iconSize) / 2, (height + iconSize) / 2)
+            val iconSize = height
+            draw(icon, canvas, (width - iconSize) / 2, 0, (width + iconSize) / 2, height)
             return
         }
         val iconSize = height / 2
