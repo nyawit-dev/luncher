@@ -75,6 +75,14 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- Nyawit TV auto-start after boot: the apps to open automatically, or Never. -->
+        <activity
+            android:name=".AutoStartActivity"
+            android:label="@string/settings_auto_start"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Luncher.Settings.FullScreen" />
+
         <!-- The window over the home screen after another app shared pictures, floating like the
              settings panel. singleTop: a share that arrives while it shows comes to it
              (onNewIntent), its pictures joining those being added, rather than to a new window,

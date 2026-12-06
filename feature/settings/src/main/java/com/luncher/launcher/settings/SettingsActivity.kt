@@ -65,6 +65,7 @@ class SettingsActivity : Activity() {
         SettingsEntry.HideApps -> R.string.settings_hide_apps
         SettingsEntry.Appearance -> R.string.settings_appearance
         SettingsEntry.Update -> R.string.settings_update
+        SettingsEntry.AutoStart -> R.string.settings_auto_start
         SettingsEntry.SystemSettings -> R.string.settings_system
     }
 
@@ -72,12 +73,13 @@ class SettingsActivity : Activity() {
         SettingsEntry.HideApps -> UiR.drawable.icon_eye_off
         SettingsEntry.Appearance -> UiR.drawable.icon_palette
         SettingsEntry.Update -> UiR.drawable.icon_update
+        SettingsEntry.AutoStart -> UiR.drawable.icon_clock
         SettingsEntry.SystemSettings -> UiR.drawable.icon_tv
     }
 
     /** At the entry's end: a screen of Luncher's, or another app. */
     private fun end(entry: SettingsEntry): Int = when (entry) {
-        SettingsEntry.HideApps, SettingsEntry.Appearance, SettingsEntry.Update -> UiR.drawable.icon_chevron
+        SettingsEntry.HideApps, SettingsEntry.Appearance, SettingsEntry.Update, SettingsEntry.AutoStart -> UiR.drawable.icon_chevron
         SettingsEntry.SystemSettings -> UiR.drawable.icon_open
     }
 
@@ -85,6 +87,7 @@ class SettingsActivity : Activity() {
         SettingsEntry.HideApps -> openOwnPanel(Intent(this, HideAppsActivity::class.java))
         SettingsEntry.Appearance -> openOwnPanel(Intent(this, AppearanceActivity::class.java))
         SettingsEntry.Update -> openOwnPanel(Intent(this, UpdateActivity::class.java))
+        SettingsEntry.AutoStart -> openOwnPanel(Intent(this, AutoStartActivity::class.java))
         SettingsEntry.SystemSettings -> openSystemSettings()
     }
 
