@@ -320,8 +320,6 @@ class HomeActivity : Activity() {
         val media = findViewById<TextView>(R.id.home_tab_media)
         games.alpha = if (categoryGames) 1f else 0.55f
         media.alpha = if (categoryGames) 0.55f else 1f
-        games.setBackgroundResource(if (categoryGames) R.drawable.home_tab_active else 0)
-        media.setBackgroundResource(if (categoryGames) 0 else R.drawable.home_tab_active)
     }
 
     /** Nyawit TV console backdrop: the focused app's banner, softened, behind the tiles. */
