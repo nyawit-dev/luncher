@@ -1,6 +1,7 @@
 package com.luncher.domain.layout
 
 import com.luncher.domain.appearance.AppName
+import com.luncher.domain.appearance.HomeLayout
 import com.luncher.domain.appearance.TileGeometry
 import com.luncher.domain.appearance.VerticalAlignment
 import kotlin.math.roundToInt
@@ -30,12 +31,18 @@ class TileLayouts(geometry: TileGeometry, pixelsPerDp: Float, nameHeight: Int = 
     }
 
     private val tileWidth: Int = (geometry.tileWidthDp * pixelsPerDp).roundToInt()
+    private val layout = geometry.layout
     private val vertical = geometry.verticalAlignment
     private val horizontal = geometry.horizontalAlignment
     private val shortRowFirst = vertical != VerticalAlignment.TOP && geometry.fullBottomRow
 
     /** [tileCount] tiles in [width] by [height] pixels; also where a moved tile goes among them. */
-    fun tiles(tileCount: Int, width: Int, height: Int): TileGrid = grid(tileCount, width, height, vertical)
+    fun tiles(tileCount: Int, width: Int, height: Int): TileLayout =
+        if (layout == HomeLayout.CAROUSEL) {
+            RowLayout(tileCount, tileWidth, gap, height, vertical, nameRoom)
+        } else {
+            grid(tileCount, width, height, vertical)
+        }
 
     /**
      * The size of every tile in a space [width] pixels wide, however many tiles there are and
@@ -45,7 +52,12 @@ class TileLayouts(geometry: TileGeometry, pixelsPerDp: Float, nameHeight: Int = 
     fun tileSize(width: Int): TileSize = tiles(tileCount = 0, width, height = 0).let { TileSize(it.tileWidth, it.tileHeight) }
 
     /** Where a moved tile goes among [tileCount] tiles [width] pixels wide: as [tiles], whatever the height. */
-    fun moves(tileCount: Int, width: Int): TileMoves = grid(tileCount, width, height = 0, VerticalAlignment.TOP)
+    fun moves(tileCount: Int, width: Int): TileMoves =
+        if (layout == HomeLayout.CAROUSEL) {
+            RowLayout(tileCount, tileWidth, gap)
+        } else {
+            grid(tileCount, width, height = 0, VerticalAlignment.TOP)
+        }
 
     /** Where the D-pad takes the focus among [tileCount] tiles [width] pixels wide, laid out as [tiles]. */
     fun focus(tileCount: Int, width: Int): TileFocus = TileFocus(moves(tileCount, width), tileCount)

@@ -6,6 +6,7 @@ import com.luncher.domain.appearance.AppearanceSettings
 import com.luncher.domain.appearance.AppName
 import com.luncher.domain.appearance.Background
 import com.luncher.domain.appearance.Corners
+import com.luncher.domain.appearance.HomeLayout
 import com.luncher.domain.appearance.Side
 import com.luncher.domain.appearance.TileStyle
 import com.luncher.domain.appearance.VerticalAlignment
@@ -61,28 +62,29 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v2.1.0), once: clock cluster on the right, console icons at a
-     * 3 by 2 shape in one top row band (72dp at 14dp gaps, rows start at the top), a strong
-     * radius, a name under the focused tile only, wallpaper dimmed deeper. A marker in the
-     * appearance preferences keeps a later user choice from being overwritten again.
+     * Nyawit TV UI refresh (v2.2.0), once: clock cluster on the right, console icons at a
+     * 3 by 2 shape in one sliding top row (120dp at 18dp gaps), a strong radius, a name
+     * under the focused tile only, wallpaper dimmed deeper. A marker in the appearance
+     * preferences keeps a later user choice from being overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v21") return
+        if (preferences.getString("ui_refresh", null) == "v22") return
         settings.write(
             current.copy(
-                tileStyle = TileStyle(corners = Corners.Radius(20)),
+                tileStyle = TileStyle(corners = Corners.Radius(26)),
                 tileGeometry = current.tileGeometry.copy(
-                    tileWidthDp = 72,
-                    gapDp = 14,
+                    tileWidthDp = 120,
+                    gapDp = 18,
                     verticalAlignment = VerticalAlignment.TOP,
                     appName = AppName.WHEN_FOCUSED,
+                    layout = HomeLayout.CAROUSEL,
                 ),
                 topBar = current.topBar.copy(clockSide = Side.RIGHT),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v21").apply()
+        preferences.edit().putString("ui_refresh", "v22").apply()
     }
 
     /**

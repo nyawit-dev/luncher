@@ -29,4 +29,7 @@ data class TileGeometry(
      * a tile ([com.luncher.domain.layout.TileLayouts.nameRoom]).
      */
     val appName: AppName = AppName.OFF,
+
+    /** Grid rows, or one sliding console row: the arrangement the tiles are laid out in. */
+    val layout: HomeLayout = HomeLayout.GRID,
 )
