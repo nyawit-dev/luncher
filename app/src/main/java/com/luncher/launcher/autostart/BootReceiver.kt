@@ -41,6 +41,7 @@ internal object AutoStartLaunch {
         val pm = context.packageManager
         val intent = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+            .addCategory(Intent.CATEGORY_DEFAULT)
             .setPackage(target)
             .takeIf { pm.resolveActivity(it, 0) != null }
             ?: pm.getLaunchIntentForPackage(target)
