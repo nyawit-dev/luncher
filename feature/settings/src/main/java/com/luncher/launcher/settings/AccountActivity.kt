@@ -25,7 +25,7 @@ import android.widget.Toast
  */
 class AccountActivity : Activity() {
 
-    private enum class Mode { PERMISSION, SIGNED_IN, SIGNED_OUT }
+    private enum class Mode { NO_ACCESS, SIGNED_IN, SIGNED_OUT }
 
     private lateinit var avatar: TextView
     private lateinit var name: TextView
@@ -92,12 +92,12 @@ class AccountActivity : Activity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             checkSelfPermission(Manifest.permission.GET_ACCOUNTS) != PackageManager.PERMISSION_GRANTED
         ) {
-            mode = Mode.PERMISSION
+            mode = Mode.NO_ACCESS
             avatar.text = "?"
-            name.textSize = 20f
-            name.text = getString(R.string.account_permission_off)
-            sub.text = ""
-            button.text = getString(R.string.account_allow)
+            name.textSize = 24f
+            name.text = getString(R.string.account_google)
+            sub.text = getString(R.string.account_no_access)
+            button.text = getString(R.string.account_manage)
             return
         }
         val account = AccountManager.get(this).getAccountsByType("com.google").firstOrNull()
@@ -120,10 +120,9 @@ class AccountActivity : Activity() {
 
     private fun onAction() {
         when (mode) {
-            Mode.PERMISSION ->
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    requestPermissions(arrayOf(Manifest.permission.GET_ACCOUNTS), REQUEST_ACCOUNTS)
-                }
+            Mode.NO_ACCESS -> openSystemAccounts(
+                listOf(Settings.ACTION_SYNC_SETTINGS, Settings.ACTION_SETTINGS),
+            )
             Mode.SIGNED_IN -> openSystemAccounts(
                 listOf(Settings.ACTION_SYNC_SETTINGS, Settings.ACTION_SETTINGS),
             )
@@ -131,11 +130,6 @@ class AccountActivity : Activity() {
                 listOf("android.settings.ADD_ACCOUNT_SETTINGS", Settings.ACTION_SYNC_SETTINGS, Settings.ACTION_SETTINGS),
             )
         }
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == REQUEST_ACCOUNTS) refresh()
     }
 
     private fun openSystemAccounts(actions: List<String>) {
@@ -150,7 +144,4 @@ class AccountActivity : Activity() {
         Toast.makeText(this, R.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
     }
 
-    private companion object {
-        const val REQUEST_ACCOUNTS = 1
-    }
 }
