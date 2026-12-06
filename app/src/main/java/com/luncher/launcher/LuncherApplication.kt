@@ -60,27 +60,27 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v1.6.0), once: clock cluster on the right, four larger tiles to
+     * Nyawit TV UI refresh (v1.7.0), once: clock cluster on the right, three large tiles to
      * a row, moderate radius, a name under the focused tile only, wallpaper dimmed deeper.
      * A marker in the appearance preferences keeps a later user choice from being
      * overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v16") return
+        if (preferences.getString("ui_refresh", null) == "v17") return
         settings.write(
             current.copy(
-                tileStyle = TileStyle(corners = Corners.Radius(28)),
+                tileStyle = TileStyle(corners = Corners.Radius(36)),
                 tileGeometry = current.tileGeometry.copy(
-                    tileWidthDp = 190,
-                    gapDp = 20,
+                    tileWidthDp = 232,
+                    gapDp = 24,
                     appName = AppName.WHEN_FOCUSED,
                 ),
                 topBar = current.topBar.copy(clockSide = Side.RIGHT),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v16").apply()
+        preferences.edit().putString("ui_refresh", "v17").apply()
     }
 
     /**
