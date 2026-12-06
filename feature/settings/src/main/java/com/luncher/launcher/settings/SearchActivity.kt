@@ -69,6 +69,7 @@ class SearchActivity : Activity() {
         val pm = packageManager
         val leanback = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+            .addCategory(Intent.CATEGORY_DEFAULT)
             .setPackage(entry.packageName)
         val intent = if (pm.resolveActivity(leanback, 0) != null) {
             leanback
