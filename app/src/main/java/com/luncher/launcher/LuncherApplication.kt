@@ -1,10 +1,15 @@
 package com.luncher.launcher
 
 import android.app.Application
+import com.luncher.domain.appearance.Appearance
+import com.luncher.domain.appearance.AppearanceSettings
+import com.luncher.domain.appearance.AppName
 import com.luncher.domain.appearance.Background
+import com.luncher.domain.appearance.Corners
+import com.luncher.domain.appearance.TileStyle
 import com.luncher.domain.pictures.PictureId
 import com.luncher.launcher.home.HomeGraph
-import com.luncher.launcher.pictures.OLD_SEED_WALLPAPER_ID
+import com.luncher.launcher.pictures.PREVIOUS_SEED_WALLPAPER_IDS
 import com.luncher.launcher.pictures.SEED_WALLPAPER_ID
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.ui.Foreground
@@ -27,31 +32,47 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
      */
     private fun seedBundledWallpaperBackground() {
         val settings = graph.appearanceSettings
-        val current = settings.read()
+        var current = settings.read()
         val picture = current.background.picture
         when {
-            picture?.value == OLD_SEED_WALLPAPER_ID -> {
-                // Upgrade path: the previous bundled wallpaper is the background. Creating the
+            picture != null && picture.value in PREVIOUS_SEED_WALLPAPER_IDS -> {
+                // Upgrade path: a previous bundled wallpaper is the background. Creating the
                 // library swaps it for the current seed (a library holding the user's own
                 // pictures is left alone); repoint only if the new seed actually landed.
                 if (graph.pictures.read().any { it.id.value == SEED_WALLPAPER_ID }) {
-                    settings.write(
-                        current.copy(
-                            background = current.background.copy(picture = PictureId(SEED_WALLPAPER_ID)),
-                        ),
+                    current = current.copy(
+                        background = current.background.copy(picture = PictureId(SEED_WALLPAPER_ID)),
                     )
+                    settings.write(current)
                 }
             }
             picture == null && getSharedPreferences("appearance", MODE_PRIVATE).all.isEmpty() -> {
                 graph.pictures // creates the library, with its bundled seed, before the index is read
-                settings.write(
-                    current.copy(
-                        background = Background(picture = PictureId(SEED_WALLPAPER_ID), dim = 40),
-                    ),
+                current = current.copy(
+                    background = Background(picture = PictureId(SEED_WALLPAPER_ID), dim = 40),
                 )
+                settings.write(current)
             }
             else -> Unit
         }
+        refreshAppearanceOnce(settings, current)
+    }
+
+    /**
+     * Nyawit TV UI refresh (v1.4.0), once: pill tiles and a name under every tile, over the
+     * v1.2 and v1.3 look. A marker in the appearance preferences keeps a later user choice
+     * of appearance from being overwritten again.
+     */
+    private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
+        val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
+        if (preferences.getString("ui_refresh", null) == "v14") return
+        settings.write(
+            current.copy(
+                tileStyle = TileStyle(corners = Corners.Pill),
+                tileGeometry = current.tileGeometry.copy(appName = AppName.ALWAYS),
+            ),
+        )
+        preferences.edit().putString("ui_refresh", "v14").apply()
     }
 
     /**

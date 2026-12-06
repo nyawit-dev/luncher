@@ -16,3 +16,9 @@ by CVasilakis, used under the MIT License (see `LICENSE`, kept unchanged).
 - Banner / launcher icon background recolored to deep forest green
 - CI build in GitHub Actions (`.github/workflows/build-apk.yml`), ephemeral signing
   unless keystore secrets are configured
+
+## Bundled photo wallpaper
+
+`app/src/main/assets/sawit-wallpaper.jpg` is a 1920x1080 center crop of "Cloudy sunset
+over the palm trees (Unsplash)" by Luca Bravo, released into the public domain under
+CC0 1.0: https://commons.wikimedia.org/wiki/File:Cloudy_sunset_over_the_palm_trees_(Unsplash).jpg
