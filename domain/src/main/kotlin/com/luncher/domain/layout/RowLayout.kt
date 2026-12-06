@@ -43,10 +43,13 @@ class RowLayout(
 
     override fun top(index: Int): Int = offset
 
-    override fun indexToward(index: Int, direction: Direction): Int? = when (direction) {
-        Direction.LEFT -> (index - 1).takeIf { it >= 0 }
-        Direction.RIGHT -> (index + 1).takeIf { it < tileCount }
-        Direction.UP, Direction.DOWN -> null
+    override fun indexToward(index: Int, direction: Direction): Int? {
+        if (tileCount == 0) return null
+        return when (direction) {
+            Direction.LEFT -> if (index > 0) index - 1 else tileCount - 1
+            Direction.RIGHT -> if (index < tileCount - 1) index + 1 else 0
+            Direction.UP, Direction.DOWN -> null
+        }
     }
 
     override fun row(index: Int): Int = 0
