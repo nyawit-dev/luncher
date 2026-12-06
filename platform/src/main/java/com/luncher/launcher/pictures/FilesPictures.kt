@@ -38,11 +38,14 @@ import com.luncher.launcher.ui.R as UiR
 
 /** Nyawit TV's bundled default wallpaper: asset name, its content hash id, library name. */
 const val SEED_WALLPAPER_ASSET = "sawit-wallpaper.jpg"
-const val SEED_WALLPAPER_ID = "5e920d0433caee14b2d36c9b36477445"
+const val SEED_WALLPAPER_ID = "55edfc13dba06e3e918ab86904b1e695"
 const val SEED_WALLPAPER_NAME = "Bahaya Sawit"
 
-/** The previous bundled wallpaper's id (v1.2.0), replaced by the current seed on upgrade. */
-const val OLD_SEED_WALLPAPER_ID = "57a780870d2d7d488f34fb946b4965e3"
+/** Bundled seeds before this one (v1.2.0 and v1.3.0), replaced on upgrade when they are all the library holds. */
+val PREVIOUS_SEED_WALLPAPER_IDS = listOf(
+    "57a780870d2d7d488f34fb946b4965e3",
+    "5e920d0433caee14b2d36c9b36477445",
+)
 
 /**
  * [Pictures] and [PictureImport] on files: each picture's original file, unchanged, in [folder],
@@ -140,7 +143,7 @@ class FilesPictures(
     fun seedBundledWallpaper() {
         val existing = readIndex(File(folder, INDEX)) ?: return
         if (existing.any { it.id.value == SEED_WALLPAPER_ID }) return
-        if (existing.any { it.id.value != OLD_SEED_WALLPAPER_ID }) return
+        if (existing.any { it.id.value !in PREVIOUS_SEED_WALLPAPER_IDS }) return
         try {
             folder.mkdirs()
             val target = File(folder, SEED_WALLPAPER_ID)
@@ -162,8 +165,8 @@ class FilesPictures(
                 now(),
                 false,
             )
-            // A previous bundled seed is replaced: its file and working copy go with it.
-            existing.firstOrNull { it.id.value == OLD_SEED_WALLPAPER_ID }?.let { old ->
+            // Previous bundled seeds are replaced: their files and working copies go with them.
+            existing.filter { it.id.value in PREVIOUS_SEED_WALLPAPER_IDS }.forEach { old ->
                 File(folder, old.id.value).delete()
                 workingCopies.fileOf(old.id.value).delete()
             }

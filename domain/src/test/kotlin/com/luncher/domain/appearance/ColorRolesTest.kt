@@ -69,8 +69,8 @@ class ColorRolesTest {
     fun `the default theme is the Sawit accent and dark`() {
         val roles = colorRoles(ThemeAppearance())
         assertEquals(0xFFFF8F00.toInt(), roles.homeAccent)
-        assertEquals(0xFF1C232B.toInt(), roles.surface)
-        assertEquals(0xFF101418.toInt(), roles.screen)
+        assertEquals(0xFF141B11.toInt(), roles.surface)
+        assertEquals(0xFF0B0F0A.toInt(), roles.screen)
     }
 
     @Test
@@ -102,6 +102,6 @@ class ColorRolesTest {
 
     private companion object {
         /** `:ui`'s background color: the home screen's, without a wallpaper. */
-        const val HOME_BACKGROUND = 0xFF101418.toInt()
+        const val HOME_BACKGROUND = 0xFF0B0F0A.toInt()
     }
 }
