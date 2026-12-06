@@ -83,6 +83,14 @@
             android:launchMode="singleTop"
             android:theme="@style/Theme.Luncher.Settings.FullScreen" />
 
+        <!-- Nyawit TV top-bar search: every launchable app on the box, to open from the list. -->
+        <activity
+            android:name=".SearchActivity"
+            android:label="@string/search_title"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Luncher.Settings.FullScreen" />
+
         <!-- The window over the home screen after another app shared pictures, floating like the
              settings panel. singleTop: a share that arrives while it shows comes to it
              (onNewIntent), its pictures joining those being added, rather than to a new window,

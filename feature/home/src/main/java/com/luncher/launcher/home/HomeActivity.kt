@@ -31,6 +31,7 @@ import com.luncher.domain.apps.appName
 import com.luncher.domain.apps.homeApps
 import com.luncher.launcher.settings.R as SettingsR
 import com.luncher.launcher.settings.SettingsActivity
+import com.luncher.launcher.settings.SearchActivity
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.settings.TileBannerActivity
 import com.luncher.launcher.ui.Handover
@@ -157,7 +158,7 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_tab_media).setOnClickListener { selectCategory(false) }
         updateCategoryTabs()
         findViewById<ImageView>(R.id.home_search).setOnClickListener { openSearch() }
-        findViewById<TextView>(R.id.home_account).setOnClickListener { openAccount() }
+        findViewById<ImageView>(R.id.home_account).setOnClickListener { openAccount() }
         wallpaper = HomeWallpaper(this, graph.wallpaper, ::showOnPicture) { tiles.frost = it }
         working = HomeWorking(this, graph.wallpaper, tileImages)
         move = MoveMode(
@@ -351,13 +352,9 @@ class HomeActivity : Activity() {
         }.start()
     }
 
-    /** Top bar search: the device's own search settings when it has one. */
+    /** Top bar search: every launchable app on this box, to open from the list. */
     private fun openSearch() {
-        try {
-            startActivity(Intent(Settings.ACTION_SEARCH_SETTINGS))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, SettingsR.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
-        }
+        startActivity(Intent(this, SearchActivity::class.java))
     }
 
     /** Top bar account: the device settings, where the account providers live. */

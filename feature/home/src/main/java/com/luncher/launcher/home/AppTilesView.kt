@@ -239,6 +239,15 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
         }
     }
 
+    // The focused tile draws last, so a neighbour never covers it while it is zoomed.
+    override fun drawChild(canvas: Canvas, child: View, drawingTime: Long): Boolean =
+        if (child == focusedChild) false else super.drawChild(canvas, child, drawingTime)
+
+    override fun draw(canvas: Canvas) {
+        super.draw(canvas)
+        focusedChild?.let { super.drawChild(canvas, it, drawingTime) }
+    }
+
     private fun targetScrollX(child: View, from: Int): Int {
         if (tileLayout !is RowLayout) {
             return scrollToShow(child.left - paddingLeft, child.right + paddingRight, from, width, maxScrollX())
