@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Bundle
@@ -66,6 +68,13 @@ class HomeActivity : Activity() {
     private lateinit var topBar: TopBarView
     private lateinit var tiles: AppTilesView
     private lateinit var clockView: ClockView
+    private val bottomClockHandler = Handler(Looper.getMainLooper())
+    private val bottomClockTick = object : Runnable {
+        override fun run() {
+            updateBottomClock()
+            bottomClockHandler.postDelayed(this, 15_000L)
+        }
+    }
     private lateinit var settingsEntry: View
     private lateinit var empty: TextView
     private lateinit var move: MoveMode
@@ -186,6 +195,8 @@ class HomeActivity : Activity() {
     override fun onStart() {
         super.onStart()
         clockView.start(clock)
+        updateBottomClock()
+        bottomClockHandler.post(bottomClockTick)
         wallpaper.start()
         working.start()
         tileImages.addListener(showTileImages)
@@ -205,6 +216,7 @@ class HomeActivity : Activity() {
         renameDialog?.dismiss()
         move.end()
         clockView.stop()
+        bottomClockHandler.removeCallbacks(bottomClockTick)
         wallpaper.stop()
         working.stop()
         tileImages.removeListener(showTileImages)
@@ -344,6 +356,15 @@ class HomeActivity : Activity() {
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(this, SettingsR.string.settings_system_unavailable, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    /** Bottom clock: time over date in the bottom-right corner, following the device format. */
+    private fun updateBottomClock() {
+        val now = java.util.Date()
+        findViewById<TextView>(R.id.home_clock_time_bottom).text =
+            android.text.format.DateFormat.getTimeFormat(this).format(now)
+        findViewById<TextView>(R.id.home_clock_date_bottom).text =
+            android.text.format.DateFormat.getDateFormat(this).format(now)
     }
 
     private fun showOnPicture(onPicture: Boolean) {

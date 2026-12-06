@@ -69,7 +69,7 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v23") return
+        if (preferences.getString("ui_refresh", null) == "v24") return
         settings.write(
             current.copy(
                 tileStyle = TileStyle(corners = Corners.Radius(26)),
@@ -80,11 +80,11 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
                     appName = AppName.WHEN_FOCUSED,
                     layout = HomeLayout.CAROUSEL,
                 ),
-                topBar = current.topBar.copy(clockSide = Side.RIGHT),
+                topBar = current.topBar.copy(clockSide = Side.RIGHT, showTime = false, showDate = false),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v23").apply()
+        preferences.edit().putString("ui_refresh", "v24").apply()
     }
 
     /**
