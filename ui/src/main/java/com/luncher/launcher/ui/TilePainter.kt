@@ -91,6 +91,12 @@ class TilePainter(context: Context) {
     /** Fills a Frosted tile's shape with its part of the frost, through the frost's shader. */
     private val frostPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
+    /** The focused tile's bottom gradient paint, its shader cached per tile size. */
+    private val scrimPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var scrimShader: Shader? = null
+    private var scrimWidth = 0f
+    private var scrimHeight = 0f
+
     /**
      * The backdrop of the screen's Frosted tiles: its wallpaper's frosted copy; none without a
      * wallpaper, when they're drawn as Light glass. The screen sets it as its wallpaper comes and
@@ -200,6 +206,25 @@ class TilePainter(context: Context) {
             resting != null -> fill(canvas, resting, radius)
             radius == 0f -> canvas.drawBitmap(image, 0f, 0f, null)
             else -> fill(canvas, parts.shader, radius)
+        }
+        if (focus > 0f) {
+            // The focused tile darkens toward its bottom edge, so its artwork settles into
+            // one field behind the name it shows. The gradient is cached per tile size:
+            // drawing a tile allocates nothing once it is made.
+            if (scrimShader == null || scrimWidth != bounds.right || scrimHeight != bounds.bottom) {
+                scrimShader = LinearGradient(
+                    0f, bounds.bottom * 0.45f, 0f, bounds.bottom,
+                    0x00000000, 0xB3000000, Shader.TileMode.CLAMP,
+                )
+                scrimWidth = bounds.right
+                scrimHeight = bounds.bottom
+            }
+            scrimPaint.shader = scrimShader
+            scrimPaint.alpha = (focus * OPAQUE).toInt()
+            if (radius == 0f) canvas.drawRect(bounds, scrimPaint)
+            else canvas.drawRoundRect(bounds, radius, radius, scrimPaint)
+            scrimPaint.shader = null
+            scrimPaint.alpha = OPAQUE
         }
         val frame = when {
             held -> heldFrame

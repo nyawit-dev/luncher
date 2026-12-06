@@ -14,7 +14,7 @@
     <!-- Corners: an entry's, a field's; a panel's and a dialog's; a picture's. A button and a
          chip have round ends. -->
     <dimen name="corner_entry">12dp</dimen>
-    <dimen name="corner_panel">28dp</dimen>
+    <dimen name="corner_panel">16dp</dimen>
     <!-- As a floating window's (Android's floating_window_z), for a panel that's a view in a window covering the screen. -->
     <dimen name="panel_elevation">16dp</dimen>
     <dimen name="corner_picture">8dp</dimen>

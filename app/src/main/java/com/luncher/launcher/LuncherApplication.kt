@@ -6,6 +6,7 @@ import com.luncher.domain.appearance.AppearanceSettings
 import com.luncher.domain.appearance.AppName
 import com.luncher.domain.appearance.Background
 import com.luncher.domain.appearance.Corners
+import com.luncher.domain.appearance.Side
 import com.luncher.domain.appearance.TileStyle
 import com.luncher.domain.pictures.PictureId
 import com.luncher.launcher.home.HomeGraph
@@ -59,21 +60,27 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v1.5.0), once: moderate radius tiles, a name under the focused
-     * tile only, wallpaper dimmed deeper for a calmer backdrop. A marker in the appearance
-     * preferences keeps a later user choice of appearance from being overwritten again.
+     * Nyawit TV UI refresh (v1.6.0), once: clock cluster on the right, four larger tiles to
+     * a row, moderate radius, a name under the focused tile only, wallpaper dimmed deeper.
+     * A marker in the appearance preferences keeps a later user choice from being
+     * overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v15") return
+        if (preferences.getString("ui_refresh", null) == "v16") return
         settings.write(
             current.copy(
                 tileStyle = TileStyle(corners = Corners.Radius(28)),
-                tileGeometry = current.tileGeometry.copy(appName = AppName.WHEN_FOCUSED),
+                tileGeometry = current.tileGeometry.copy(
+                    tileWidthDp = 190,
+                    gapDp = 20,
+                    appName = AppName.WHEN_FOCUSED,
+                ),
+                topBar = current.topBar.copy(clockSide = Side.RIGHT),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v15").apply()
+        preferences.edit().putString("ui_refresh", "v16").apply()
     }
 
     /**
