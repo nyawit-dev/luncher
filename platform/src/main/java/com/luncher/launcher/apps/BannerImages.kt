@@ -111,18 +111,23 @@ class BannerImages(context: Context, private val iconsOnly: Boolean = false) : A
         val loadedIcon = load { packageManager.getActivityIcon(component) }
         val icon = loadedIcon ?: packageManager.defaultActivityIcon
         if (iconsOnly) {
-            if (loadedIcon == null || loadedIcon is ColorDrawable) {
+            val iconSize = height * 3 / 2
+            val iconBitmap = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888)
+            val iconCanvas = Canvas(iconBitmap)
+            icon.bounds = Rect(0, 0, iconSize, iconSize)
+            icon.draw(iconCanvas)
+            val pixels = IntArray(iconSize * iconSize)
+            iconBitmap.getPixels(pixels, 0, iconSize, 0, 0, iconSize, iconSize)
+            val visible = loadedIcon != null && loadedIcon !is ColorDrawable &&
+                pixels.any { it != pixels[0] }
+            if (!visible) {
+                iconBitmap.recycle()
                 labelPaint.textSize = height * LABEL_SIZE
                 val padding = height / 10f
                 val text = TextUtils.ellipsize(name, labelPaint, width - 2 * padding, TextUtils.TruncateAt.END)
                 canvas.drawText(text, 0, text.length, width / 2f, height / 2f + labelPaint.textSize / 2f, labelPaint)
                 return
             }
-            val iconSize = height * 3 / 2
-            val iconBitmap = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888)
-            val iconCanvas = Canvas(iconBitmap)
-            icon.bounds = Rect(0, 0, iconSize, iconSize)
-            icon.draw(iconCanvas)
             canvas.drawBitmap(iconBitmap, (width - iconSize) / 2f, (height - iconSize) / 2f, bannerPaint)
             iconBitmap.recycle()
             return
