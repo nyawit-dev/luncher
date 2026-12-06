@@ -65,7 +65,7 @@ open class AppGraph(context: Context) : HomeGraph, SettingsGraph {
     override val appInfoScreen: AppInfoScreen by lazy { PackageManagerAppInfoScreen(appContext) }
 
     /** The apps' own images on their tiles, kept for the next start; a picture of the library on a tile is prepared ([preparedTileImages]). */
-    override val appImages: AppImages<Bitmap> by lazy { CachedBannerImages(appContext, BannerImages(appContext), jobs) }
+    override val appImages: AppImages<Bitmap> by lazy { CachedBannerImages(appContext, BannerImages(appContext, iconsOnly = true), jobs) }
 
     /** An app's own image, for the tile banner picker: drawn at its preview's size, never kept, so the tiles' kept images stay as they are. */
     override val appBanners: AppImages<Bitmap> by lazy { BannerImages(appContext) }

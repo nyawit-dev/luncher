@@ -115,6 +115,8 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
     private var layoutGeometry = tileGeometry
 
     /** Where the D-pad takes the focus among the tiles as [tileLayout] places them: made with it. */
+    var onFocusedAppChanged: ((HomeApp?) -> Unit)? = null
+
     private var tileFocus: TileFocus = layouts.focus(childCount, width = 0)
 
     /**
@@ -202,6 +204,7 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
     }
 
     override fun requestChildFocus(child: View, focused: View) {
+        onFocusedAppChanged?.invoke((focused as? AppTileView)?.app)
         super.requestChildFocus(child, focused)
         if (isLayoutRequested) return   // positions aren't known yet; onLayout scrolls
         // From where a running scroll is heading, so fast key presses don't fall behind.

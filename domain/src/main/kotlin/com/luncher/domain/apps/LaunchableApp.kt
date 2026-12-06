@@ -7,4 +7,6 @@ package com.luncher.domain.apps
 data class LaunchableApp(
     val packageName: String,
     val activityName: String,
+    /** Whether this is a TV (leanback) app, as the Games and Media categories split. */
+    val leanback: Boolean = true,
 )

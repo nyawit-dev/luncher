@@ -8,6 +8,7 @@ import com.luncher.domain.appearance.Background
 import com.luncher.domain.appearance.Corners
 import com.luncher.domain.appearance.Side
 import com.luncher.domain.appearance.TileStyle
+import com.luncher.domain.appearance.VerticalAlignment
 import com.luncher.domain.pictures.PictureId
 import com.luncher.launcher.home.HomeGraph
 import com.luncher.launcher.pictures.PREVIOUS_SEED_WALLPAPER_IDS
@@ -60,27 +61,28 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
     }
 
     /**
-     * Nyawit TV UI refresh (v1.9.0), once: clock cluster on the right, three large tiles to
-     * a row at a stronger radius, a name under the focused tile only, wallpaper dimmed deeper.
-     * A marker in the appearance preferences keeps a later user choice from being
-     * overwritten again.
+     * Nyawit TV UI refresh (v2.0.0), once: clock cluster on the right, console cards at a
+     * 3 by 2 shape in a centered row band (96dp at 16dp gaps), a name under the focused
+     * tile only, wallpaper dimmed deeper. A marker in the appearance preferences keeps a
+     * later user choice from being overwritten again.
      */
     private fun refreshAppearanceOnce(settings: AppearanceSettings, current: Appearance) {
         val preferences = getSharedPreferences("appearance", MODE_PRIVATE)
-        if (preferences.getString("ui_refresh", null) == "v19") return
+        if (preferences.getString("ui_refresh", null) == "v20") return
         settings.write(
             current.copy(
-                tileStyle = TileStyle(corners = Corners.Radius(40)),
+                tileStyle = TileStyle(corners = Corners.Radius(24)),
                 tileGeometry = current.tileGeometry.copy(
-                    tileWidthDp = 232,
-                    gapDp = 24,
+                    tileWidthDp = 96,
+                    gapDp = 16,
+                    verticalAlignment = VerticalAlignment.CENTER,
                     appName = AppName.WHEN_FOCUSED,
                 ),
                 topBar = current.topBar.copy(clockSide = Side.RIGHT),
                 background = current.background.copy(dim = 60),
             ),
         )
-        preferences.edit().putString("ui_refresh", "v19").apply()
+        preferences.edit().putString("ui_refresh", "v20").apply()
     }
 
     /**

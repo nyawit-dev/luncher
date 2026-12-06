@@ -19,6 +19,7 @@ import com.luncher.domain.appearance.Appearance
 import com.luncher.domain.appearance.ThemeAppearance
 import com.luncher.domain.appearance.colorRoles
 import com.luncher.domain.apps.AppAction
+import com.luncher.domain.apps.Banner
 import com.luncher.domain.apps.ArrangedApps
 import com.luncher.domain.apps.HomeApp
 import com.luncher.domain.apps.MAX_APP_NAME
@@ -74,6 +75,12 @@ class HomeActivity : Activity() {
 
     /** What the tiles show; null until the first [onStart]. */
     private var shown: List<HomeApp>? = null
+
+    /** Nyawit TV category tab: Games (TV apps) or Media (the rest). */
+    private var categoryGames = true
+
+    /** Token of the latest focused-artwork load, so a slow one never wins over a newer focus. */
+    private var artworkToken = 0
 
     /** The apps as last read, shown and hidden: what the tiles' menu acts on. */
     private var arranged: ArrangedApps? = null
@@ -131,6 +138,10 @@ class HomeActivity : Activity() {
         clockView = findViewById(R.id.home_clock)
         settingsEntry = findViewById(R.id.home_settings)
         settingsEntry.setOnClickListener { openSettings() }
+        tiles.onFocusedAppChanged = { app -> showFocusedArtwork(app) }
+        findViewById<TextView>(R.id.home_tab_games).setOnClickListener { selectCategory(true) }
+        findViewById<TextView>(R.id.home_tab_media).setOnClickListener { selectCategory(false) }
+        updateCategoryTabs()
         wallpaper = HomeWallpaper(this, graph.wallpaper, ::showOnPicture) { tiles.frost = it }
         working = HomeWorking(this, graph.wallpaper, tileImages)
         move = MoveMode(
@@ -214,8 +225,11 @@ class HomeActivity : Activity() {
     private fun refresh() {
         val arranged = homeApps(installedApps.tvApps(), packageName, arrangements.read(), customizations.read(), Locale.getDefault())
         this.arranged = arranged
+        val visible = arranged.shown.filter {
+            if (categoryGames) it.launchable.leanback else !it.launchable.leanback
+        }
         // Unchanged, as on most returns to the home screen: keep the tiles, their images and focus.
-        if (arranged.shown != shown) show(arranged.shown)
+        if (visible != shown) show(visible)
         showWhyEmpty(arranged)
         prepareTiles()
     }
@@ -271,6 +285,42 @@ class HomeActivity : Activity() {
      * a picture: translucent, they'd take its colors, muddy inside their dark edge on a light one.
      * On the plain color, translucent, as Luncher's other secondary texts.
      */
+    /** Nyawit TV category tabs: Games shows the TV apps, Media the rest. */
+    private fun selectCategory(games: Boolean) {
+        if (categoryGames == games) return
+        categoryGames = games
+        updateCategoryTabs()
+        refresh()
+    }
+
+    private fun updateCategoryTabs() {
+        val games = findViewById<TextView>(R.id.home_tab_games)
+        val media = findViewById<TextView>(R.id.home_tab_media)
+        games.alpha = if (categoryGames) 1f else 0.55f
+        media.alpha = if (categoryGames) 0.55f else 1f
+        games.setBackgroundResource(if (categoryGames) R.drawable.home_tab_active else 0)
+        media.setBackgroundResource(if (categoryGames) 0 else R.drawable.home_tab_active)
+    }
+
+    /** Nyawit TV console backdrop: the focused app's banner, softened, behind the tiles. */
+    private fun showFocusedArtwork(app: HomeApp?) {
+        val token = ++artworkToken
+        if (app == null || !app.installed.hasBanner) {
+            wallpaper.showFocusedArt(null)
+            return
+        }
+        Thread {
+            val art = try {
+                images.render(app, Banner.AppBanner, 640, 360)
+            } catch (e: Exception) {
+                null
+            }
+            runOnUiThread {
+                if (token == artworkToken) wallpaper.showFocusedArt(art)
+            }
+        }.start()
+    }
+
     private fun showOnPicture(onPicture: Boolean) {
         val color = color(if (onPicture) UiR.color.text_secondary_on_picture else UiR.color.text_secondary)
         for (id in intArrayOf(R.id.home_date, R.id.home_move_hint, R.id.home_empty)) findViewById<TextView>(id).setTextColor(color)

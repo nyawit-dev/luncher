@@ -7,7 +7,7 @@ import org.junit.Test
 
 class TileGridTest {
 
-    // 5 columns in 1000 px with 25 px gaps: 4 gaps take 100 px, each tile gets 180 x 101.
+    // 5 columns in 1000 px with 25 px gaps: 4 gaps take 100 px, each tile gets 180 x 120.
     private fun grid(tiles: Int, width: Int = 1000) = TileGrid(tiles, columns = 5, width = width, gap = 25)
 
     @Test
@@ -15,7 +15,7 @@ class TileGridTest {
         val grid = grid(tiles = 5)
 
         assertEquals(180, grid.tileWidth)
-        assertEquals(101, grid.tileHeight)   // 180 * 9 / 16, rounded down
+        assertEquals(120, grid.tileHeight)   // 180 * 2 / 3
     }
 
     @Test
@@ -25,7 +25,7 @@ class TileGridTest {
         assertEquals(listOf(0, 205, 410, 615, 820), (0..4).map(grid::left))
         assertEquals(listOf(0, 0, 0, 0, 0), (0..4).map(grid::top))
         assertEquals(listOf(0, 205), (5..6).map(grid::left))    // second row, starting at the left
-        assertEquals(listOf(126, 126), (5..6).map(grid::top))   // 101 + 25
+        assertEquals(listOf(145, 145), (5..6).map(grid::top))   // 120 + 25
     }
 
     @Test
@@ -44,8 +44,8 @@ class TileGridTest {
     @Test
     fun `content covers every row`() {
         assertEquals(1000, grid(tiles = 11).contentWidth)
-        assertEquals(3 * 101 + 2 * 25, grid(tiles = 11).contentHeight)
-        assertEquals(101, grid(tiles = 5).contentHeight)
+        assertEquals(3 * 120 + 2 * 25, grid(tiles = 11).contentHeight)
+        assertEquals(120, grid(tiles = 5).contentHeight)
         assertEquals(0, grid(tiles = 0).contentHeight)
     }
 
@@ -54,10 +54,10 @@ class TileGridTest {
     fun `leaves room for a name below each row, the last one too`() {
         val grid = TileGrid(7, columns = 5, width = 1000, gap = 25, nameHeight = 30)
 
-        assertEquals(101, grid.tileHeight)                  // the tiles keep their size
+        assertEquals(120, grid.tileHeight)                  // the tiles keep their size
         assertEquals(listOf(0, 205), (5..6).map(grid::left))
-        assertEquals(101 + 30 + 25, grid.top(5))
-        assertEquals(2 * (101 + 30) + 25, grid.contentHeight)
+        assertEquals(120 + 30 + 25, grid.top(5))
+        assertEquals(2 * (120 + 30) + 25, grid.contentHeight)
     }
 
     @Test
@@ -202,7 +202,7 @@ class TileGridTest {
         assertEquals(listOf(0, 205), (0..1).map(grid::left))
         assertEquals(listOf(0, 0), (0..1).map(grid::top))
         assertEquals(listOf(0, 205, 410, 615, 820), (2..6).map(grid::left))
-        assertEquals(126, grid.top(2))
+        assertEquals(145, grid.top(2))
         assertEquals(listOf(615, 820), (0..1).map(placed(tiles = 7, row = HorizontalAlignment.RIGHT, shortRowFirst = true)::left))
     }
 
@@ -216,37 +216,37 @@ class TileGridTest {
 
     @Test
     fun `at the bottom, the rows end at the bottom of the height`() {
-        val grid = placed(tiles = 7, height = 600, vertical = VerticalAlignment.BOTTOM)   // two rows, 227 px
+        val grid = placed(tiles = 7, height = 600, vertical = VerticalAlignment.BOTTOM)   // two rows, 265 px
 
-        assertEquals(600 - 227, grid.top(0))
-        assertEquals(600 - 101, grid.top(5))
+        assertEquals(600 - 265, grid.top(0))
+        assertEquals(600 - 120, grid.top(5))
         assertEquals(600, grid.contentHeight)   // nothing to scroll
     }
 
     @Test
     fun `at the bottom, rows taller than the height start at the top`() {
-        val grid = placed(tiles = 15, height = 300, vertical = VerticalAlignment.BOTTOM)   // three rows, 353 px
+        val grid = placed(tiles = 15, height = 300, vertical = VerticalAlignment.BOTTOM)   // three rows, 410 px
 
         assertEquals(0, grid.top(0))
-        assertEquals(353, grid.contentHeight)
+        assertEquals(410, grid.contentHeight)
     }
 
     @Test
     fun `at the top, the height changes nothing`() {
         assertEquals(0, placed(tiles = 7, height = 600).top(0))
-        assertEquals(227, placed(tiles = 7, height = 600).contentHeight)
+        assertEquals(265, placed(tiles = 7, height = 600).contentHeight)
     }
 
     @Test
     fun `centered in the height, the rows have as much room above as below`() {
-        val two = placed(tiles = 7, height = 600, vertical = VerticalAlignment.CENTER)      // 227 px
-        val three = placed(tiles = 15, height = 600, vertical = VerticalAlignment.CENTER)   // 353 px
+        val two = placed(tiles = 7, height = 600, vertical = VerticalAlignment.CENTER)      // 265 px
+        val three = placed(tiles = 15, height = 600, vertical = VerticalAlignment.CENTER)   // 410 px
 
-        assertEquals(186, two.top(0))                // (600 - 227) / 2, rounded down
+        assertEquals(167, two.top(0))                // (600 - 265) / 2, rounded down
         assertEquals(300, two.top(5) - 25 / 2)       // the gap between the two in the middle
-        assertEquals(123, three.top(0))              // (600 - 353) / 2
-        assertEquals(299, three.top(5) + 101 / 2)    // the second row in the middle
-        assertEquals(186 + 227, two.contentHeight)
+        assertEquals(95, three.top(0))               // (600 - 410) / 2
+        assertEquals(300, three.top(5) + 120 / 2)    // the second row in the middle
+        assertEquals(167 + 265, two.contentHeight)
     }
 
     @Test

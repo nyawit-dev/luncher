@@ -33,7 +33,7 @@ import com.luncher.launcher.ui.R as UiR
  * scaling, the file's pixels are scaled once, to the tile's size, rather than twice. Other banners
  * (a vector, a color, a nine-patch) are drawn as Android loads them.
  */
-class BannerImages(context: Context) : AppImages<Bitmap> {
+class BannerImages(context: Context, private val iconsOnly: Boolean = false) : AppImages<Bitmap> {
 
     private val packageManager = context.packageManager
 
@@ -61,7 +61,7 @@ class BannerImages(context: Context) : AppImages<Bitmap> {
         val canvas = Canvas(bitmap)
         val component = ComponentName(app.launchable.packageName, app.launchable.activityName)
         val drawn = when (banner) {
-            Banner.AppBanner -> load { drawBanner(component, canvas, width, height) } ?: false
+            Banner.AppBanner -> if (iconsOnly) false else load { drawBanner(component, canvas, width, height) } ?: false
             Banner.AppIcon -> false
         }
         if (!drawn) drawCard(canvas, component, app.name, width, height)
