@@ -22,8 +22,8 @@ class RowLayoutTest {
     fun `moves along the row only`() {
         assertEquals(1, row.indexToward(0, Direction.RIGHT))
         assertEquals(0, row.indexToward(1, Direction.LEFT))
-        assertNull(row.indexToward(0, Direction.LEFT))
-        assertNull(row.indexToward(4, Direction.RIGHT))
+        assertEquals(4, row.indexToward(0, Direction.LEFT))
+        assertEquals(0, row.indexToward(4, Direction.RIGHT))
         assertNull(row.indexToward(2, Direction.UP))
         assertNull(row.indexToward(2, Direction.DOWN))
     }
