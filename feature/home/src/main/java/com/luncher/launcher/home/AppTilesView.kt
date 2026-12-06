@@ -203,7 +203,11 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
             // The focused tile itself where the focus stays, which moves nothing.
             tileFocus.toward(index, arrow)?.let { return getChildAt(it) }
         }
-        return super.focusSearch(focused, direction)
+        // Leaving the tiles (up from the row, for one): search the whole window, so the
+        // top bar, tabs, and icon cluster above are reachable by remote.
+        val root = rootView as? ViewGroup ?: return super.focusSearch(focused, direction)
+        return FocusFinder.getInstance().findNextFocus(root, focused, direction)
+            ?: super.focusSearch(focused, direction)
     }
 
     override fun requestChildFocus(child: View, focused: View) {
