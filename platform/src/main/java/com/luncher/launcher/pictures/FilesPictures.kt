@@ -38,8 +38,11 @@ import com.luncher.launcher.ui.R as UiR
 
 /** Nyawit TV's bundled default wallpaper: asset name, its content hash id, library name. */
 const val SEED_WALLPAPER_ASSET = "sawit-wallpaper.jpg"
-const val SEED_WALLPAPER_ID = "57a780870d2d7d488f34fb946b4965e3"
+const val SEED_WALLPAPER_ID = "5e920d0433caee14b2d36c9b36477445"
 const val SEED_WALLPAPER_NAME = "Bahaya Sawit"
+
+/** The previous bundled wallpaper's id (v1.2.0), replaced by the current seed on upgrade. */
+const val OLD_SEED_WALLPAPER_ID = "57a780870d2d7d488f34fb946b4965e3"
 
 /**
  * [Pictures] and [PictureImport] on files: each picture's original file, unchanged, in [folder],
@@ -131,12 +134,13 @@ class FilesPictures(
     /**
      * Nyawit TV's bundled default wallpaper (the sawit-wallpaper asset: ember over dark palm
      * silhouettes), added to an empty library under its content hash id, before the index is
-     * first read, so the startup cleanup keeps it. A library that already has pictures, or an
-     * index that cannot be read, is left alone.
+     * first read, so the startup cleanup keeps it. A library holding only the previous bundled
+     * seed has it replaced; any other library, or an index that cannot be read, is left alone.
      */
     fun seedBundledWallpaper() {
         val existing = readIndex(File(folder, INDEX)) ?: return
-        if (existing.isNotEmpty()) return
+        if (existing.any { it.id.value == SEED_WALLPAPER_ID }) return
+        if (existing.any { it.id.value != OLD_SEED_WALLPAPER_ID }) return
         try {
             folder.mkdirs()
             val target = File(folder, SEED_WALLPAPER_ID)
@@ -158,9 +162,14 @@ class FilesPictures(
                 now(),
                 false,
             )
+            // A previous bundled seed is replaced: its file and working copy go with it.
+            existing.firstOrNull { it.id.value == OLD_SEED_WALLPAPER_ID }?.let { old ->
+                File(folder, old.id.value).delete()
+                workingCopies.fileOf(old.id.value).delete()
+            }
             writeIndex(listOf(picture))
         } catch (e: Exception) {
-            // No bundled asset on this build: the library simply stays empty.
+            // No bundled asset on this build: the library stays as it was.
         }
     }
 

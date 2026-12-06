@@ -4,6 +4,7 @@ import android.app.Application
 import com.luncher.domain.appearance.Background
 import com.luncher.domain.pictures.PictureId
 import com.luncher.launcher.home.HomeGraph
+import com.luncher.launcher.pictures.OLD_SEED_WALLPAPER_ID
 import com.luncher.launcher.pictures.SEED_WALLPAPER_ID
 import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.ui.Foreground
@@ -25,16 +26,31 @@ class LuncherApplication : Application(), HomeGraph.Owner, SettingsGraph.Owner {
      * wallpaper (the appearance preferences then hold other keys) is never seeded again.
      */
     private fun seedBundledWallpaperBackground() {
-        if (getSharedPreferences("appearance", MODE_PRIVATE).all.isNotEmpty()) return
-        graph.pictures // creates the library, with its bundled seed, before the index is read
         val settings = graph.appearanceSettings
         val current = settings.read()
-        if (current.background.picture == null) {
-            settings.write(
-                current.copy(
-                    background = Background(picture = PictureId(SEED_WALLPAPER_ID), dim = 40),
-                ),
-            )
+        val picture = current.background.picture
+        when {
+            picture?.value == OLD_SEED_WALLPAPER_ID -> {
+                // Upgrade path: the previous bundled wallpaper is the background. Creating the
+                // library swaps it for the current seed (a library holding the user's own
+                // pictures is left alone); repoint only if the new seed actually landed.
+                if (graph.pictures.read().any { it.id.value == SEED_WALLPAPER_ID }) {
+                    settings.write(
+                        current.copy(
+                            background = current.background.copy(picture = PictureId(SEED_WALLPAPER_ID)),
+                        ),
+                    )
+                }
+            }
+            picture == null && getSharedPreferences("appearance", MODE_PRIVATE).all.isEmpty() -> {
+                graph.pictures // creates the library, with its bundled seed, before the index is read
+                settings.write(
+                    current.copy(
+                        background = Background(picture = PictureId(SEED_WALLPAPER_ID), dim = 40),
+                    ),
+                )
+            }
+            else -> Unit
         }
     }
 
