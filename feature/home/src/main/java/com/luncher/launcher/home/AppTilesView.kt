@@ -9,6 +9,7 @@ import com.luncher.domain.appearance.TileGeometry
 import com.luncher.domain.appearance.TileStyle
 import com.luncher.domain.layout.Direction
 import com.luncher.domain.apps.HomeApp
+import com.luncher.domain.layout.RowLayout
 import com.luncher.domain.layout.TileFocus
 import com.luncher.domain.layout.TileLayout
 import com.luncher.domain.layout.TileLayouts
@@ -238,8 +239,15 @@ internal class AppTilesView(context: Context, attrs: AttributeSet?) : ViewGroup(
         }
     }
 
-    private fun targetScrollX(child: View, from: Int) =
-        scrollToShow(child.left - paddingLeft, child.right + paddingRight, from, width, maxScrollX())
+    private fun targetScrollX(child: View, from: Int): Int {
+        if (tileLayout !is RowLayout) {
+            return scrollToShow(child.left - paddingLeft, child.right + paddingRight, from, width, maxScrollX())
+        }
+        // Console row: the focus pointer stays in the second slot from the left and the row
+        // slides underneath it, instead of the focus travelling across the screen.
+        val anchored = child.left - paddingLeft - (tileLayout.tileWidth + layouts.gap)
+        return anchored.coerceIn(0, maxScrollX())
+    }
 
     // The focused tile's name too, below it, while names show.
     private fun targetScrollY(child: View, from: Int) =

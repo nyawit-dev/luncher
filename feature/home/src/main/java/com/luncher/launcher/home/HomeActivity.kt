@@ -324,7 +324,18 @@ class HomeActivity : Activity() {
     /** Nyawit TV console backdrop: the focused app's banner, softened, behind the tiles. */
     private fun showFocusedArtwork(app: HomeApp?) {
         val token = ++artworkToken
-        if (app == null || !app.installed.hasBanner) {
+        val detail = findViewById<View>(R.id.home_detail)
+        if (app == null) {
+            detail.visibility = View.GONE
+            wallpaper.showFocusedArt(null)
+            return
+        }
+        detail.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.home_detail_name).text = app.name
+        findViewById<TextView>(R.id.home_detail_sub).text =
+            app.launchable.packageName + " • " +
+                getString(if (app.launchable.leanback) R.string.home_tab_games else R.string.home_tab_media)
+        if (!app.installed.hasBanner) {
             wallpaper.showFocusedArt(null)
             return
         }
@@ -364,7 +375,7 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_clock_time_bottom).text =
             android.text.format.DateFormat.getTimeFormat(this).format(now)
         findViewById<TextView>(R.id.home_clock_date_bottom).text =
-            android.text.format.DateFormat.getLongDateFormat(this).format(now)
+            java.text.SimpleDateFormat("EEEE, d MMMM yyyy", java.util.Locale.getDefault()).format(now)
     }
 
     private fun showOnPicture(onPicture: Boolean) {
