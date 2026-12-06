@@ -31,7 +31,7 @@ class AccountActivity : Activity() {
     private lateinit var name: TextView
     private lateinit var sub: TextView
     private lateinit var button: TextView
-    private var mode = Mode.PERMISSION
+    private var mode = Mode.NO_ACCESS
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
