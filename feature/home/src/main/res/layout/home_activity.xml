@@ -149,11 +149,22 @@
             android:textColor="@color/text_primary"
             android:textSize="17sp" />
 
+    </LinearLayout>
+
+    <!-- Nyawit TV top-right cluster: search and account, beside the clock at the far right. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="330dp"
+        android:layout_marginTop="36dp"
+        android:focusable="false"
+        android:orientation="horizontal">
+
         <ImageView
             android:id="@+id/home_search"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginStart="10dp"
             android:background="@drawable/home_settings_background"
             android:contentDescription="@string/home_search"
             android:focusable="true"

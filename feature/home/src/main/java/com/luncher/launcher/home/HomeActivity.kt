@@ -29,6 +29,7 @@ import com.luncher.domain.apps.appName
 import com.luncher.domain.apps.homeApps
 import com.luncher.launcher.settings.R as SettingsR
 import com.luncher.launcher.settings.SettingsActivity
+import com.luncher.launcher.settings.SettingsGraph
 import com.luncher.launcher.settings.TileBannerActivity
 import com.luncher.launcher.ui.Handover
 import com.luncher.launcher.ui.DialogButton
@@ -57,6 +58,9 @@ class HomeActivity : Activity() {
     private val images by lazy { graph.appImages }
     private val tileImages by lazy { graph.preparedTileImages }
     private val appInfoScreen by lazy { graph.appInfoScreen }
+
+    /** Real banners for the focus backdrop; the tile images are icon cards now. */
+    private val bannerImages by lazy { (graph as? SettingsGraph)?.appBanners ?: images }
     private val clock by lazy { graph.clock }
     private val appearanceSettings by lazy { graph.appearanceSettings }
     private lateinit var topBar: TopBarView
@@ -314,7 +318,7 @@ class HomeActivity : Activity() {
         }
         Thread {
             val art = try {
-                images.render(app, Banner.AppBanner, 640, 360)
+                bannerImages.render(app, Banner.AppBanner, 640, 360)
             } catch (e: Exception) {
                 null
             }
