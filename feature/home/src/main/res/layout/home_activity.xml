@@ -215,6 +215,35 @@
             android:textSize="16sp" />
     </LinearLayout>
 
+    <!-- Nyawit TV focus detail: the focused app, named at the bottom left. -->
+    <LinearLayout
+        android:id="@+id/home_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="@dimen/screen_padding_horizontal"
+        android:layout_marginBottom="@dimen/home_padding_vertical"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/home_detail_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/home_detail_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
     <com.luncher.launcher.home.OutlinedTextView
         android:id="@+id/home_empty"
         android:layout_width="wrap_content"
