@@ -126,6 +126,8 @@
     <string name="autostart_never">Never (off)</string>
     <string name="autostart_set">Auto-start: %1$s</string>
     <string name="autostart_loading">Loading apps…</string>
+    <string name="search_title">Search apps</string>
+    <string name="search_unavailable">That app cannot be opened</string>
     <!-- Nyawit TV in-app updates: the settings entry and its version picker. -->
     <string name="settings_update">Check for updates</string>
     <string name="update_current">Installed: %1$s</string>
