@@ -39,7 +39,7 @@ class TileLayouts(geometry: TileGeometry, pixelsPerDp: Float, nameHeight: Int = 
     /** [tileCount] tiles in [width] by [height] pixels; also where a moved tile goes among them. */
     fun tiles(tileCount: Int, width: Int, height: Int): TileLayout =
         if (layout == HomeLayout.CAROUSEL) {
-            RowLayout(tileCount, tileWidth, gap, height, vertical, nameRoom)
+            RowLayout(tileCount, tileWidth, gap, height, vertical, nameRoom, viewportWidth = width)
         } else {
             grid(tileCount, width, height, vertical)
         }

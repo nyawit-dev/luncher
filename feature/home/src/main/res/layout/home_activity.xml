@@ -169,7 +169,7 @@
             android:contentDescription="@string/home_search"
             android:focusable="true"
             android:focusableInTouchMode="false"
-            android:padding="10dp"
+            android:padding="8dp"
             android:src="@android:drawable/ic_menu_search" />
 
         <ImageView
@@ -181,7 +181,7 @@
             android:contentDescription="@string/home_account"
             android:focusable="true"
             android:focusableInTouchMode="false"
-            android:padding="10dp"
+            android:padding="8dp"
             android:src="@android:drawable/ic_menu_myplaces" />
     </LinearLayout>
 

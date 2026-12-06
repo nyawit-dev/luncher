@@ -107,8 +107,16 @@ class BannerImages(context: Context, private val iconsOnly: Boolean = false) : A
     /** The app's icon above its name, the one the home screen shows, on a plain card. */
     private fun drawCard(canvas: Canvas, component: ComponentName, name: String, width: Int, height: Int) {
         canvas.drawColor(cardColor)
-        val icon = load { packageManager.getActivityIcon(component) } ?: packageManager.defaultActivityIcon
+        val loadedIcon = load { packageManager.getActivityIcon(component) }
+        val icon = loadedIcon ?: packageManager.defaultActivityIcon
         if (iconsOnly) {
+            if (loadedIcon == null) {
+                labelPaint.textSize = height * LABEL_SIZE
+                val padding = height / 10f
+                val text = TextUtils.ellipsize(name, labelPaint, width - 2 * padding, TextUtils.TruncateAt.END)
+                canvas.drawText(text, 0, text.length, width / 2f, height / 2f + labelPaint.textSize / 2f, labelPaint)
+                return
+            }
             val iconSize = height * 5 / 4
             val iconBitmap = Bitmap.createBitmap(iconSize, iconSize, Bitmap.Config.ARGB_8888)
             val iconCanvas = Canvas(iconBitmap)

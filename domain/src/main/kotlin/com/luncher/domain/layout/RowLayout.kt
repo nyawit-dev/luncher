@@ -19,6 +19,7 @@ class RowLayout(
     height: Int = 0,
     verticalAlignment: VerticalAlignment = VerticalAlignment.TOP,
     nameHeight: Int = 0,
+    viewportWidth: Int = 0,
 ) : TileLayout, TileMoves {
 
     init {
@@ -36,7 +37,12 @@ class RowLayout(
     /** Above the row: room left at the top when it is centered or at the bottom. */
     private val offset: Int = verticalAlignment.offset(if (tileCount == 0) 0 else rowHeight, height)
 
-    override val contentWidth: Int = if (tileCount == 0) 0 else tileCount * tileWidth + (tileCount - 1) * gap
+    // Wide enough that the last tile can also sit in the anchored second slot, with blank
+    // room after it: the row scrolls until the end instead of stranding the focus at the edge.
+    override val contentWidth: Int = if (tileCount == 0) 0 else maxOf(
+        tileCount * tileWidth + (tileCount - 1) * gap,
+        viewportWidth + (tileCount - 2).coerceAtLeast(0) * (tileWidth + gap),
+    )
     override val contentHeight: Int = offset + if (tileCount == 0) 0 else rowHeight
 
     override fun left(index: Int): Int = index * (tileWidth + gap)
