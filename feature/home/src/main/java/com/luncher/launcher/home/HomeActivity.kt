@@ -153,6 +153,8 @@ class HomeActivity : Activity() {
         clockView = findViewById(R.id.home_clock)
         settingsEntry = findViewById(R.id.home_settings)
         settingsEntry.setOnClickListener { openSettings() }
+        settingsEntry.visibility = View.GONE
+        findViewById<ImageView>(R.id.home_settings_button).setOnClickListener { openSettings() }
         tiles.onFocusedAppChanged = { app -> showFocusedArtwork(app) }
         findViewById<TextView>(R.id.home_tab_games).setOnClickListener { selectCategory(true) }
         findViewById<TextView>(R.id.home_tab_media).setOnClickListener { selectCategory(false) }
