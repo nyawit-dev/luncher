@@ -47,7 +47,7 @@
         android:minHeight="@dimen/settings_chip_height"
         android:layout_marginStart="@dimen/settings_app_state_gap"
         android:duplicateParentState="true"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/inter"
         android:gravity="center"
         android:paddingLeft="@dimen/settings_chip_padding"
         android:paddingRight="@dimen/settings_chip_padding"
