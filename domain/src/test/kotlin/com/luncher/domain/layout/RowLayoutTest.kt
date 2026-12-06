@@ -19,6 +19,14 @@ class RowLayoutTest {
     }
 
     @Test
+    fun `leaves room to anchor the last tile in the second slot`() {
+        val row = RowLayout(tileCount = 5, tileWidthPx = 120, gap = 18, viewportWidth = 400)
+
+        // The last tile's anchored scroll (its left minus one slot) fits the content width.
+        assertEquals(400 + 3 * 138, row.contentWidth)
+    }
+
+    @Test
     fun `moves along the row only`() {
         assertEquals(1, row.indexToward(0, Direction.RIGHT))
         assertEquals(0, row.indexToward(1, Direction.LEFT))
