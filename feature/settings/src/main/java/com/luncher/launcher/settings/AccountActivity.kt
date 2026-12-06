@@ -44,6 +44,7 @@ class AccountActivity : Activity() {
         avatar = TextView(this).apply {
             layoutParams = LinearLayout.LayoutParams(dp(72), dp(72))
             gravity = Gravity.CENTER
+            includeFontPadding = false
             textSize = 30f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
@@ -102,12 +103,12 @@ class AccountActivity : Activity() {
         }
         val account = AccountManager.get(this).getAccountsByType("com.google").firstOrNull()
         if (account == null) {
-            mode = Mode.SIGNED_OUT
+            mode = Mode.NO_ACCESS
             avatar.text = "?"
             name.textSize = 24f
-            name.text = getString(R.string.account_not_signed_in)
-            sub.text = getString(R.string.account_google)
-            button.text = getString(R.string.account_sign_in)
+            name.text = getString(R.string.account_google)
+            sub.text = getString(R.string.account_no_access)
+            button.text = getString(R.string.account_manage)
         } else {
             mode = Mode.SIGNED_IN
             avatar.text = account.name.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
