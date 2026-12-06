@@ -1,6 +1,7 @@
 package com.luncher.launcher.settings
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -21,7 +22,7 @@ import android.widget.Toast
  */
 class SearchActivity : Activity() {
 
-    private data class Entry(val label: String, val packageName: String)
+    private data class Entry(val label: String, val packageName: String, val activityName: String)
 
     private lateinit var list: ListView
     private var entries: List<Entry> = emptyList()
@@ -52,7 +53,7 @@ class SearchActivity : Activity() {
             val found = graph.installedApps.tvApps()
                 .filter { it.launchable.packageName != packageName }
                 .sortedBy { it.label.lowercase() }
-                .map { Entry(it.label, it.launchable.packageName) }
+                .map { Entry(it.label, it.launchable.packageName, it.launchable.activityName) }
             main.post {
                 entries = found
                 list.adapter = EntryAdapter()
@@ -67,12 +68,9 @@ class SearchActivity : Activity() {
     @Suppress("DEPRECATION")
     private fun open(entry: Entry) {
         val pm = packageManager
-        val leanback = Intent(Intent.ACTION_MAIN)
-            .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-            .addCategory(Intent.CATEGORY_DEFAULT)
-            .setPackage(entry.packageName)
-        val intent = if (pm.resolveActivity(leanback, 0) != null) {
-            leanback
+        val explicit = Intent().setComponent(ComponentName(entry.packageName, entry.activityName))
+        val intent = if (pm.resolveActivity(explicit, 0) != null) {
+            explicit
         } else {
             pm.getLaunchIntentForPackage(entry.packageName)
         }

@@ -2,6 +2,7 @@ package com.luncher.launcher.autostart
 
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.ComponentName
 import android.content.Intent
 
 /**
@@ -39,11 +40,13 @@ internal object AutoStartLaunch {
     /** Opens [target]'s leanback entry point (its normal one if it has none); false if it has neither. */
     fun launch(context: Context, target: String): Boolean {
         val pm = context.packageManager
-        val intent = Intent(Intent.ACTION_MAIN)
+        val leanback = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
-            .addCategory(Intent.CATEGORY_DEFAULT)
-            .setPackage(target)
-            .takeIf { pm.resolveActivity(it, 0) != null }
+        val component = pm.queryIntentActivities(leanback, 0)
+            .firstOrNull { it.activityInfo.packageName == target }
+            ?.let { ComponentName(target, it.activityInfo.name) }
+        val intent = component?.let { Intent().setComponent(it) }
+            ?.takeIf { pm.resolveActivity(it, 0) != null }
             ?: pm.getLaunchIntentForPackage(target)
             ?: return false
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
